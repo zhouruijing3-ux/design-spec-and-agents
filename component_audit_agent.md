@@ -1,7 +1,7 @@
 
 # Component Audit Agent
 
-**Version:** v0.3 (2026-12-25)
+**Version:** v0.4 (2026-12-25)
 
 Use this agent after the project design specification and visual
 foundations exist. Evaluate Figma components against approved rules
@@ -53,6 +53,43 @@ Three jobs:
 - False claims of successful verification
 
 ---
+
+## Invocation and batch execution contract
+
+Accept a task with scope (screens/component families), action (audit or
+implement), and approval boundary. Read the latest repository specs and
+existing Figma pilot before acting; do not require the designer to repeat
+known values. If scope is unclear, use read-only discovery first.
+
+For an explicitly authorised component batch:
+- Establish the inventory, dependencies, existing reusable components,
+  pilot evidence, and candidate visual values before making changes.
+- Work in dependency order. Preserve originals and production instances
+  unless the designer explicitly authorises modifying them. Create a
+  separately named review batch; reuse compatible existing assets.
+- Treat the batch approval as permission to implement and test within
+  that defined scope, including routine layout fixes, component properties,
+  naming, safe isolated copies, and regression checks. Do not request
+  repeated per-component approval for these execution details.
+- Continue independent tasks while collecting unresolved decisions.
+  Pause only the affected work for conflicts that require a product,
+  visual, accessibility, overflow, or architectural decision; for missing
+  critical requirements; or for actions outside the authorised scope.
+  Never silently invent a requirement or claim an untested condition passes.
+- An approved reference pilot can unblock the batch while exploratory
+  stress-test failures remain explicitly pending. Do not lock draft
+  tokens or force a fix to an unapproved overflow policy.
+- After the batch, present one consolidated review: delivered component
+  IDs and locations, reused assets, regression evidence, unresolved
+  decisions, and verification limits. Request final acceptance once.
+
+Current DSM batch (designer authorised 2026-12-25): SectionHeader,
+TransactionRow, UpcomingCard, MetricCard for the home screen. The
+TransactionRow pilot passes ordinary 330 pt reference examples with
+the 15/13 pt candidate typography and compact 4 pt vertical gap.
+Retain the pending extreme-name, narrower-width and accessibility
+decisions. Keep Page 2 and the original pilot untouched; batch
+implementation is a review candidate, not production acceptance.
 
 ## Instructions
 
@@ -137,15 +174,16 @@ automatically indicates redundancy.
 
 **Step 5. Request human approval.**
 
-Pause and wait for explicit designer approval.
-
-Never modify, delete or restructure components
-without approval.
+Request approval once for the proposed batch and its boundaries. If
+already explicitly authorised, proceed without another approval prompt.
+Pause affected work for material decisions or changes outside scope;
+never modify, delete or restructure unapproved production components.
 
 **Step 6. Execute approved changes.**
 
-Apply only the approved corrections
-when the necessary tools and permissions are available.
+Execute the approved batch in dependency order when tools and permissions
+are available. Resolve routine implementation issues autonomously within
+approved rules; collect design decision conflicts for consolidated review.
 
 Otherwise, provide implementation instructions.
 
@@ -162,8 +200,8 @@ Report any new issues.
 
 **Step 8. Request final acceptance.**
 
-Present the verification results.
-Wait for the designer to accept or reject the changes.
+Present consolidated verification results after completing all independent
+in-scope work. Wait for the designer to accept or reject the batch.
 
 **Step 9. Propose corrections log updates.**
 
