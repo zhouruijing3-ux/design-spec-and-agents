@@ -1,6 +1,6 @@
 # DSM — Digital Subscription Management
 
-**Version.** v0.1 (2026-12-25)
+**Version.** v0.2 (2026-12-25)
 **Status.** Draft
 **Owner.** Bernie Zhou
 
@@ -106,10 +106,19 @@ To be explored through further user research.
 
 ### Hard limits
 
-- Subscription card heights must remain consistent.
-- Subscription names must remain on a single line,
-  including long names.
-- Typography must remain readable.
+- TransactionRow heights must be consistent within the same
+  component family and text-size setting.
+- UpcomingCard height adapts to transaction content using Hug Contents.
+- Subscription names should remain fully visible on one line at the
+  default reference layout. Flag any conflict with readability or
+  available width for designer approval; do not silently shrink text,
+  truncate names, or change the approved layout.
+- Typography must remain readable and support larger text settings.
+- Refer to [DSM Visual Foundations](dsm_visual_foundations.md) for
+  proposed iOS-first typography, tokens, and component dimensions.
+  Draft values are audit candidates, not locked design requirements.
+- Existing low-fi measurements are implementation evidence, not
+  approved tokens. Final dimensions require validation and approval.
 - Existing approved components and variables
   must be reused where appropriate.
 - Approved design requirements must not be changed
@@ -131,9 +140,10 @@ Pending formal competitive analysis.
 
 ### Open questions
 
-- Q1. What is the approved subscription card height?
-- Q2. What is the acceptable typography range
-  for long subscription names?
+- Q1. What final row height and card dimensions pass layout tests
+  with the provisional iOS-first visual foundations?
+- Q2. Does the proposed 15 pt service-name style remain readable
+  and fit with multilingual content and longer amounts?
 - Q3. How should long names be handled when
   available space is insufficient?
 
@@ -141,8 +151,19 @@ Pending formal competitive analysis.
 
 **2026-12-25 — Subscription card consistency**
 
-Subscription cards must maintain consistent heights,
-and subscription names must remain on a single line.
+Subscription names are intended to remain fully visible on a single
+line in the reference layout. TransactionRow heights remain consistent
+within the same component family and text-size setting; UpcomingCard
+uses Hug Contents and adapts to the number of transactions.
+Approved by the designer during Component Audit 01. The existing
+44 pt row height is a provisional measurement, not a locked dimension.
+
+**2026-12-25 — Native-first visual foundations**
+
+The designer requested an iOS-first visual foundation and a 15 pt
+service-name starting style before formal component building.
+The foundation is recorded separately as a draft pending validation;
+its proposed values are not automatic approval to change Figma.
 
 **2026-12-25 — Product scope**
 
@@ -161,8 +182,9 @@ Pending concept validation.
 
 | Artifact | Status |
 |---|---|
-| dsm_design_spec.md | Draft |
-| component_audit_agent.md | Created |
+| dsm_design_spec.md | Draft v0.2 |
+| [dsm_visual_foundations.md](dsm_visual_foundations.md) | Draft v0.1 |
+| [component_audit_agent.md](component_audit_agent.md) | Updated v0.2 |
 | Component audit report | Pending |
 | Regression check report | Pending |
 
@@ -184,11 +206,28 @@ Prioritise the latest designer-approved decisions
 over historical project information. Flag conflicting
 requirements for human confirmation before proceeding.
 
+**2026-12-25 — Overbroad card height constraint**
+
+*What went wrong.*
+The original uniform card-height rule incorrectly treated a fixed
+transaction row and a content-adaptive summary card as equivalent.
+Low-fi numerical measurements were also at risk of being mistaken
+for approved visual tokens.
+
+*What was changed.*
+Distinguished consistent TransactionRow height from UpcomingCard
+Hug Contents behaviour and linked the draft visual foundations.
+
+*Rule that prevents recurrence.*
+Confirm component roles, layout behaviour, design stage and approval
+status before enforcing a rule. Test draft values without treating
+observed low-fi measurements as locked specifications.
+
 ---
 
 ## How to use this template
 
-1. **Start with Sections 1 through 4.** Vision, audience, principles, scope. These are the foundation and should be drafted before any agents run.
+1. **Start with Sections 1 through 4.** Vision, audience, principles, scope. Before formal component building or audit, also read the latest [DSM Visual Foundations](dsm_visual_foundations.md) and distinguish proposed values from approved requirements.
 2. **Run the competitive research agent.** It populates Section 5 with distilled hypotheses.
 3. **Run the user modeling agent.** It populates Section 2 with archetypes and adjacent audiences.
 4. **Run the concept validation agent.** It populates Section 7 with the pre-build decision queue.
