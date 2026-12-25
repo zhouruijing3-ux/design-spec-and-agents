@@ -1,6 +1,6 @@
 # DSM — Visual Foundations
 
-**Version:** v0.2
+**Version:** v0.3
 **Status:** Draft — Pending Human Approval
 **Platform:** iOS
 **Owner:** Bernie Zhou
@@ -141,6 +141,14 @@ not fixed production system colors.
 | status.destructive | systemRed |
 
 ### Color Rules
+
+**Designer decision (2026-12-25):** the Page 3 home component batch 11 and review board 12 are accepted. Use native iOS semantic colors for normal Light and Dark appearances. The Figma values represent approximate previews of UIKit semantic colors, not a fixed production palette.
+
+- Production uses dynamic UIColor.label, UIColor.secondaryLabel, UIColor.systemGroupedBackground, UIColor.secondarySystemGroupedBackground, UIColor.separator and UIColor.systemGray, rather than hardcoded preview HEX. Follow system appearance and Increase Contrast settings.
+- The normal Light/Dark previews remain unchanged. The home batch variable collection now also includes Light · Increase Contrast and Dark · Increase Contrast. For Figma only, the secondary text token aliases the primary label in the higher-contrast preview modes; this is a conservative accessibility approximation, not Apple's exact increased-contrast secondaryLabel value.
+- Normal preview secondary text on a white card measures approximately 3.44:1; on a dark card approximately 5.95:1. The higher-contrast preview resolves secondary text to black on white (21:1) or white on #1C1C1E (about 17:1). Verify native system settings, actual backgrounds, and text contrast at development/design QA; do not claim full accessibility certification.
+- Keep dates and amounts readable and avoid relying on color alone. Reuse the approved semantic mapping rather than inventing new per-component color values.
+
 
 - Create Light and Dark variable modes.
 - Use semantic variables throughout components.
@@ -428,6 +436,15 @@ standard without human approval.
 
 - Apple HIG — Color
   https://developer.apple.com/design/human-interface-guidelines/color
+
+- Apple HIG — Dark Mode
+  https://developer.apple.com/design/human-interface-guidelines/dark-mode
+
+- Apple HIG — Labels
+  https://developer.apple.com/design/human-interface-guidelines/labels
+
+- UIKit UI element colors
+  https://developer.apple.com/documentation/uikit/ui-element-colors
 
 - Apple HIG — Accessibility
   https://developer.apple.com/design/human-interface-guidelines/accessibility
