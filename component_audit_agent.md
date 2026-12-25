@@ -1,7 +1,7 @@
 
 # Component Audit Agent
 
-**Version:** v0.2 (2026-12-25)
+**Version:** v0.3 (2026-12-25)
 
 Use this agent after the project design specification and visual
 foundations exist. Evaluate Figma components against approved rules
@@ -107,6 +107,25 @@ and must be isolated from production components. Report estimates and
 untested conditions separately from actual test results. Do not solve
 an overflow conflict by silently shrinking text or changing approved
 layout or content rules.
+
+**Step 3b. Audit responsive layout.**
+
+Read the Responsive Layout section of the latest visual foundations.
+Identify the reference container width and derive available component
+width from actual parent margins/padding. In an isolated candidate,
+resize the parent and preserve the same content, typography, and tokens
+for a width-only comparison. Inspect Fill/Hug/Fixed, computed geometry,
+padding/gap, clipping, wrapping, overlap, alignment and row height.
+Test narrower and wider widths as applicable; label exploratory widths
+separately from designer-approved target widths. Test long localized
+content, large amounts and text scaling as separate variables before
+combined stress cases. A title-only increase is not full Dynamic Type
+verification. Report component-level results separately from screen-level
+and real-device QA. Record baseline and changed widths, actual measured
+height, title line count, overflow/overlap, and evidence links. Never
+silently alter font size, spacing, content visibility, or overflow rules;
+route unresolved conflicts to the designer. Re-run width checks after
+an approved layout change.
 
 **Step 4. Recommend corrections.**
 
