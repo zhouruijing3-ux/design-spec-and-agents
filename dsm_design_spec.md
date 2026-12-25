@@ -1,6 +1,6 @@
 # DSM — Digital Subscription Management
 
-**Version.** v0.2 (2026-12-25)
+**Version.** v0.3 (2026-12-25)
 **Status.** Draft
 **Owner.** Bernie Zhou
 
@@ -172,6 +172,12 @@ excluded from v1.
 
 ---
 
+**2026-12-25 — Home component batch acceptance**
+
+The designer accepted Page 3 sections [11 · Home Batch component masters](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=340-180) and [12 · Home Batch review](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=341-169). This accepts SectionHeader, TransactionRow, UpcomingCard and MetricCard as the home reference batch. It is not acceptance of unusual overflow handling, a complete chart implementation, full Dynamic Type, or real-device QA. Use native iOS semantic colors in Light/Dark appearance, with increased contrast support documented in the visual foundations. Keep existing Page 2 prototype and prior pilot intact.
+
+---
+
 ## 7. Pre-build Decision Queue
 
 Pending concept validation.
@@ -182,11 +188,11 @@ Pending concept validation.
 
 | Artifact | Status |
 |---|---|
-| dsm_design_spec.md | Draft v0.2 |
-| [dsm_visual_foundations.md](dsm_visual_foundations.md) | Draft v0.1 |
-| [component_audit_agent.md](component_audit_agent.md) | Updated v0.2 |
-| Component audit report | Pending |
-| Regression check report | Pending |
+| dsm_design_spec.md | Draft v0.3 |
+| [dsm_visual_foundations.md](dsm_visual_foundations.md) | Draft v0.3; home appearance decision recorded |
+| [component_audit_agent.md](component_audit_agent.md) | Updated v0.4 |
+| Component audit report | Home batch accepted; other families pending |
+| Regression check report | [Home batch review](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=341-169); remaining stress cases pending |
 
 ---
 
