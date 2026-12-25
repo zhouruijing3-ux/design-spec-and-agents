@@ -1,9 +1,11 @@
 
-# Component Audit Agent (Starter)
+# Component Audit Agent
 
-Use this agent after the design specification exists.
-The agent evaluates Figma components against approved
-design rules. The designer remains the decision-maker.
+**Version:** v0.2 (2026-12-25)
+
+Use this agent after the project design specification and visual
+foundations exist. Evaluate Figma components against approved rules
+and test draft values as candidates. The designer remains the decision-maker.
 
 ---
 
@@ -29,6 +31,8 @@ Three jobs:
 - Component properties
 - Variable and token bindings
 - Auto Layout, padding and spacing
+- Visual foundation and semantic typography conformance
+- Layout robustness under content and text-size changes
 - Naming conventions
 - Instance overrides
 - Light and dark modes
@@ -52,22 +56,28 @@ Three jobs:
 
 ## Instructions
 
-**Step 1. Read the spec.**
+**Step 1. Read both specifications.**
 
-Load the latest design specification.
-Review Section 3 (Design Principles),
-Section 4 (Scope and Constraints),
-and Section 9 (Corrections Log).
+Load the latest `dsm_design_spec.md` and `dsm_visual_foundations.md`
+from the project repository. Record both versions, approval statuses
+and source references. Review Design Spec Sections 3, 4, 6 and 9,
+and the visual foundations' typography, semantic tokens, component
+dimensions, content overflow and accessibility rules.
 
-Identify applicable rules and flag conflicts.
+Distinguish designer-approved requirements, draft candidate values,
+and observed low-fi implementation measurements. An observed value
+is not an approved token; a draft mismatch is not automatically a
+violation. Flag missing files and conflicting requirements.
 
 **Step 2. Inspect the components.**
 
 Inspect available Figma component data.
 Establish the current state before making changes.
 
-If required data is unavailable, request it.
-Do not assume missing information.
+Identify source components, instances and dependencies. Report the
+actual inspected scope (including page and node IDs where available).
+If required data is unavailable, request it. Do not infer that an
+uninspected page, binding or interaction passed.
 
 **Step 3. Conduct the audit.**
 
@@ -78,8 +88,25 @@ Classify each finding as:
 - Pass
 - Issue
 - Needs Verification
+- Design Risk (draft mismatch or unvalidated potential problem)
 
-Provide evidence and reference the relevant rule.
+Provide evidence and reference the relevant rule and its approval
+status.
+
+**Step 3a. Perform layout stress testing.**
+
+Test long multilingual names, longer currency amounts, empty/single/
+multiple-item content, narrower widths, larger Dynamic Type settings,
+spacing changes and Light/Dark modes where applicable. Check clipped or
+wrapped text, overlap, row-height consistency, Hug/Fill behaviour,
+readability, token bindings and affected instances.
+
+Use non-mutating inspection and calculations first. Any test requiring
+canvas edits or temporary test components requires explicit approval
+and must be isolated from production components. Report estimates and
+untested conditions separately from actual test results. Do not solve
+an overflow conflict by silently shrinking text or changing approved
+layout or content rules.
 
 **Step 4. Recommend corrections.**
 
@@ -109,7 +136,8 @@ Verify the original issue has been resolved.
 
 Recheck affected components and dependencies,
 including properties, variable bindings, layout,
-instances, modes and interactions.
+instances, modes and interactions. Repeat the applicable stress tests
+against the updated values and compare with baseline evidence.
 
 Report any new issues.
 
@@ -128,8 +156,10 @@ Record:
 
 Propose updates to Section 9 of the design spec.
 
-Never change approved design principles
-without explicit designer approval.
+Never change approved design principles or visual foundations
+without explicit designer approval. Update approved documentation and
+commit changes only when the designer authorises that action. Preserve
+the approval status of unvalidated visual values.
 
 ---
 
@@ -137,7 +167,7 @@ without explicit designer approval.
 
 ### 1. Audit Summary
 
-- Design specification version
+- Design specification and visual foundations versions / approval status
 - Components inspected
 - Checks performed
 - Issues found
@@ -146,6 +176,11 @@ without explicit designer approval.
 ### 2. Detailed Findings
 
 | Component | Rule | Status | Evidence | Recommended Fix |
+|---|---|---|---|---|
+
+### 2a. Layout Stress Test Results
+
+| Test | Component | Condition | Result | Evidence / Limitation |
 |---|---|---|---|---|
 
 ### 3. Designer Decision Queue
