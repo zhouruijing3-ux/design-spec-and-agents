@@ -1,6 +1,6 @@
 # DSM — Visual Foundations
 
-**Version:** v0.1
+**Version:** v0.2
 **Status:** Draft — Pending Human Approval
 **Platform:** iOS
 **Owner:** Bernie Zhou
@@ -341,6 +341,32 @@ required and approved by the designer.
   complete names and accessibility requirements.
 - Allow approved adaptive layouts for larger
   Dynamic Type settings.
+
+### Responsive Layout — Component and Screen Checks
+
+- Treat the 402 pt screen / 330 pt TransactionRow as the current reference, not as a fixed production width.
+- At the reference width, available row width = screen width minus horizontal page margins (2 x 20 pt) and card padding (2 x 16 pt). Recalculate when an approved container changes.
+- Keep the logo's visual size and approved spacing/padding tokens consistent; flexible containers and content use Fill, content-dependent heights use Hug, and only justified elements use Fixed.
+- Resize the same test component's parent while holding content, typography and spacing constant. At each width inspect computed bounds, gaps, overlap, clipping, wrapping, alignment, and row-height consistency. Then combine long names and large amounts as a separate stress test.
+- Reference: 330 pt row (402 pt screen). Planned comparison widths: 318 pt (390 pt screen) and 303 pt (375 pt screen), assuming identical margins/padding. 288 pt is an exploratory narrow-container stress case, not a committed device support minimum.
+- Component-level responsive checks happen during component audit; whole-screen reflow, safe areas and real-device validation follow at screen assembly and development/design QA. Test text scaling separately at constant width; a title-only font increase does not establish full Dynamic Type support.
+- Do not silently shrink type, reduce required spacing, hide content, choose truncation, or change height rules to achieve a pass. Document conflicts and ask the designer to approve the overflow/adaptation policy and supported width range.
+
+### TransactionRow Regression Evidence — Candidate Only (2026-12-25)
+
+Isolated Figma test board: https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=332-179
+
+Candidate geometry: flexible row and right content, fixed 32 pt logo wrapper (24 pt visual logo + 4 pt on each side), 8 pt horizontal gap, 4 pt title-to-metadata vertical gap, amount/date Space Between. At 330 pt, right content width is 290 pt. Candidate title 15/20 Regular; amount 13/22 Semibold; date 13/18 Regular. The observed normal row height is 46 pt. These are row-specific test measurements, not final global token changes.
+
+| Case | Condition | Observed result |
+|---|---|---|
+| 02–05 | 330 pt, 15/13 pt, short/long Chinese, long English and German | Single-line titles; height 46 pt; amounts and dates fit |
+| 06 | 288 pt, long English and larger amount | Title wraps; height 66 pt; amount/date fit. Combined stress test, not an isolated width comparison. |
+| 07 | 330 pt, title alone increased to 19 pt, short English | One line; height 50 pt |
+| 08 | 330 pt, title alone increased to 19 pt, long English | Wraps; height 74 pt |
+| 09 | 330 pt, 15/13 pt, synthetic extreme English name | Wraps; height 66 pt |
+
+Full Dynamic Type, intermediate widths, wider screen layouts and production components remain unverified. Overflow policy and final row height/token acceptance remain pending human approval.
 
 ### Required Stress Tests
 
