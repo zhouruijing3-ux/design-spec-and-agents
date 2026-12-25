@@ -1,56 +1,88 @@
-# [Project Name] — Design Spec
+# DSM — Digital Subscription Management
 
-**Version.** v0.1 ([YYYY-MM-DD])
-**Status.** [Draft / Active / Locked for build]
-**Owner.** [Your name]
+**Version.** v0.1 (2026-12-25)
+**Status.** Draft
+**Owner.** Bernie Zhou
 
 ---
 
 ## 1. Vision and Intent
 
-*One to three paragraphs naming what this product is, who it serves and what success looks like at a long horizon. This is the soul of the spec. Every downstream decision filters through it.*
+DSM is a system-level digital subscription
+management experience designed to help users
+understand, track and manage their recurring
+subscriptions with minimal effort.
 
-[What problem does this product solve, for whom, and why does it matter? What does the long-horizon aspiration look like once this product is doing its job? Avoid feature language. Stay at the level of intent.]
+Its goal is to reduce unexpected charges,
+unnecessary spending and the cognitive burden
+of subscription management.
+
+The system provides timely reminders and spending
+reports while ensuring that users retain control
+over their decisions.
 
 ---
 
 ## 2. User Context
 
-*Who the product is for. The audience definition is locked at the v1 distribution level. Archetypes get added here once user modeling synthesis runs.*
-
 ### Primary audience
 
-[Define the v1 audience. Be specific about distribution scope, e.g. "friends and family pilot," "internal beta within Company X," "open public beta." This scope is one of the most important constraints in the spec.]
+Users who manage multiple digital subscriptions
+and experience difficulties tracking recurring
+payments, renewal dates and subscription usage.
+
+The current project is a mobile system-level
+prototype for concept and usability testing.
 
 ### Shared trait
 
-[The single most important characteristic this audience shares. The trait that makes the product land for them in a way it wouldn't for a broader audience.]
+Users want greater control over their subscriptions
+without adding another recurring management task.
 
 ### Archetypes
 
-*Populated by the user modeling agent. Each archetype names a working profile, motivation, behavioral context, frustrations and validation method.*
+**Alex — Preliminary persona**
 
-[To be added when the user modeling agent runs.]
+- Age: 30
+- Occupation: Product Designer
+- Frustration: Unexpected subscription charges
+  and forgotten free trials.
+- Motivation: Stay informed and reduce unnecessary
+  spending with minimal effort.
+- Validation: User research and usability testing.
 
 ### Adjacent audiences flagged
 
-*Populated by the user modeling agent. Audiences the spec doesn't currently address but should consider.*
-
-[To be added when the user modeling agent runs.]
+To be explored through further user research.
 
 ---
 
 ## 3. Design Principles
 
-*The non-negotiables. Each principle is one sentence. Principles filter every design decision. The agents read these and refuse to produce output that violates them.*
+1. **User control.** The system provides information
+   and reminders while users retain decision-making
+   authority.
 
-1. **[Principle name].** [One-sentence description of what this principle commits the design to. Frame in positive terms, e.g. "the design serves X" rather than "the design avoids Y."]
+2. **Low cognitive load.** The product reduces
+   the effort required to manage subscriptions.
 
-2. **[Principle name].** [Description.]
+3. **Clarity.** Subscription information, recurring
+   payments and upcoming charges are presented
+   clearly and transparently.
 
-3. **[Principle name].** [Description.]
+4. **Consistency.** Components follow consistent
+   visual, structural and interaction patterns.
 
-[Add more as needed. Five to eight principles is typical. Fewer than four risks being too vague to filter decisions. More than ten risks being too specific to enforce consistently.]
+5. **Reusability.** Existing components, properties
+   and variables are prioritised over unnecessary
+   duplication.
+
+6. **Accessibility.** Interfaces maintain readability,
+   sufficient contrast and clear interaction states.
+
+7. **Design integrity.** The latest designer-approved
+   requirements take precedence over historical
+   assumptions and must be preserved across iterations.
 
 ---
 
@@ -58,25 +90,40 @@
 
 ### In scope for v1
 
-- [List the design surfaces, features, behaviors that v1 commits to delivering.]
-- [Be specific. "Onboarding" is too vague. "Topic-based starter pack onboarding for first-time users on mobile and desktop" is the right level.]
+- Subscription overview and management.
+- Upcoming payment and renewal reminders.
+- Monthly subscription spending reports.
+- Mobile interface and interactive prototype.
+- Reusable Figma components and variables.
 
 ### Out of scope for v1
 
-- [List the surfaces, features, behaviors that v1 explicitly does not include. Naming them as out-of-scope prevents scope creep and gives the design spec a defendable boundary.]
+- AI-generated subscription recommendations.
+- Automated subscription cancellation.
+- Automated financial decision-making.
+- Real financial transactions.
+- Production-level backend integration.
 
 ### Hard limits
 
-- [Constraints the product cannot violate. Technical limits, regulatory limits, business limits, brand limits.]
-- [Examples: "Must run as a PWA, no native app for v1." "All data stored in EU regions." "No advertising, ever."]
+- Subscription card heights must remain consistent.
+- Subscription names must remain on a single line,
+  including long names.
+- Typography must remain readable.
+- Existing approved components and variables
+  must be reused where appropriate.
+- Approved design requirements must not be changed
+  without designer approval.
+- Conflicting requirements and unresolved design
+  decisions must be flagged for human review.
+- Compliance must not be claimed without
+  sufficient evidence.
 
 ---
 
 ## 5. Competitive Landscape
 
-*Populated by the competitive research agent. Distilled hypotheses with rationale and validation methods. Full per-competitor analysis lives in the separate competitive_analysis.md artifact.*
-
-[To be added when the competitive research agent runs.]
+Pending formal competitive analysis.
 
 ---
 
@@ -84,54 +131,58 @@
 
 ### Open questions
 
-*Questions the spec has not yet resolved. Numbered for traceability. New questions surface during agent runs and get added here. Resolved questions move to the Decisions Log.*
-
-**Q1. [Question].** [Brief context. Resolution timing if known, e.g. "Resolution before Phase 2," "Parked for v2."]
-
-**Q2. [Question].** [Context.]
+- Q1. What is the approved subscription card height?
+- Q2. What is the acceptable typography range
+  for long subscription names?
+- Q3. How should long names be handled when
+  available space is insufficient?
 
 ### Decisions Log
 
-*Forward-looking decisions captured as they happen. Each entry includes what was decided, why and the date.*
+**2026-12-25 — Subscription card consistency**
 
-**[YYYY-MM-DD] — [Decision title].**
-[One paragraph capturing what was decided, what was considered, why this path was chosen.]
+Subscription cards must maintain consistent heights,
+and subscription names must remain on a single line.
+
+**2026-12-25 — Product scope**
+
+AI-generated subscription recommendations are
+excluded from v1.
 
 ---
 
 ## 7. Pre-build Decision Queue
 
-*Populated by the concept validation agent. Decisions the designer still owes themselves before build begins. Prioritized by build-blocking severity.*
-
-[To be added when the concept validation agent runs.]
+Pending concept validation.
 
 ---
 
 ## 8. Artifacts
 
-*Inventory of files produced by the workflow. Each entry names the artifact, its date and its status.*
-
-| Artifact | Status | Date |
-|----------|--------|------|
-| design_spec.md (this file) | Active | [YYYY-MM-DD] |
-| competitive_analysis.md | To be produced | — |
-| user_modeling.md | To be produced | — |
-| v1_research_plan.md | To be produced | — |
-| concept_validation.md | To be produced | — |
+| Artifact | Status |
+|---|---|
+| dsm_design_spec.md | Draft |
+| component_audit_agent.md | Created |
+| Component audit report | Pending |
+| Regression check report | Pending |
 
 ---
 
 ## 9. Corrections Log
 
-*Backward-looking entries. What went wrong during a workflow run, what was changed and the rule that prevents recurrence. Rules from this section can graduate to Section 3 (Design Principles) when they generalize across multiple projects.*
+**2026-12-25 — Outdated feature introduced**
 
-**[YYYY-MM-DD] — [Correction title].**
+*What went wrong.*
+The AI introduced a previously discarded AI
+recommendation feature into the design spec.
 
-*What went wrong.* [Brief description of the failure mode. What the agent did or what the workflow produced that was incorrect, off-target or harmful.]
+*What was changed.*
+Removed the feature from the approved product scope.
 
-*What was changed.* [The fix. Updated agent file, updated principle, updated process.]
-
-*Rule that prevents recurrence.* [The generalizable lesson, written as a rule. Candidate for graduation to Section 3 if it applies beyond this project.]
+*Rule that prevents recurrence.*
+Prioritise the latest designer-approved decisions
+over historical project information. Flag conflicting
+requirements for human confirmation before proceeding.
 
 ---
 
