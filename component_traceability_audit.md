@@ -1,5 +1,5 @@
 # DSM — Component Traceability Audit
-**Version:** v0.1 (2026-12-26)  
+**Version:** v0.2 (2026-12-26)  
 **Status:** BLOCKED — Batch assembly paused by designer; audit findings require reconciliation and acceptance.  
 **Sources:** Page 2 Low-fi `232:2` → Page 3 Component Planning `239:2` (inventory `239:52`, relevant matrices `239:489`, `239:553`, `239:834`, foundations `239:1156`) → Page 5 Mid-fi `359:2240`. Visual foundations v0.3 draft; design spec v0.6. Do not treat Page 5 as authoritative.
 
@@ -145,3 +145,7 @@ Counts exclude hover from target action count. “Direct old dest” is a lower-
 - 电子邮件账户 · 已连接一个 [359:4482](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=359-4482): 5 → 5 non-hover interactions; 2 direct old-page destination(s): 返回 → 232:1473; 添加账户 → 232:573. Source interaction IDs not retained (sample; replacements may use new IDs): 首页 (261:903); 订阅库 (261:904); 数据 (261:905).
 - 邮箱识别 · 无新增（保留现有订阅） [359:4515](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=359-4515): 5 → 3 non-hover interactions; 0 direct old-page destination(s). Source interaction IDs not retained (sample; replacements may use new IDs): 项目0 (263:846); 项目1 (263:847).
 - 选择下次续订日期 · 2027年1月 [359:4540](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=359-4540): 34 → 34 non-hover interactions; 1 direct old-page destination(s): ‹ → 232:1091. Source interaction IDs not retained (sample; replacements may use new IDs): —.
+
+
+## 6. Planning reconciliation (pending approval)
+See [Component Planning Revision v0.1](component_planning_revision.md) for the full 75-screen planned role allocation, two composition candidates, typography proposal, source-copy exceptions and consolidated Human Approval. The Page 3 review specimens are draft only. Source and Mid-fi unchanged by this revision. Assembly remains BLOCKED; no approval inferred.
