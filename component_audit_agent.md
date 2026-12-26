@@ -1,7 +1,7 @@
 
 # Component Audit Agent
 
-**Version:** v0.5 (2026-12-26)
+**Version:** v0.6 (2026-12-26)
 
 Use this agent after the project design specification and visual
 foundations exist. Evaluate Figma components against approved rules
@@ -181,6 +181,36 @@ height, title line count, overflow/overlap, and evidence links. Never
 silently alter font size, spacing, content visibility, or overflow rules;
 route unresolved conflicts to the designer. Re-run width checks after
 an approved layout change.
+
+**Step 3c. Mandatory visual and geometry preflight (including native assets).**
+
+Before presenting any component as ready for human review:
+- Inspect every delivered family and its actual populated instances, not
+  merely the main component or native library label. Measure visible text
+  bounds, rendered line count/height, actual parent allocation, gaps,
+  padding, sibling overlap, background bounds and computed Hug/Fill/Fixed
+  behavior after real content overrides. A successful import or property
+  write is not a pass.
+- Check all visible text (including timestamp, secondary copy and amount),
+  against the final rendered background in each intended appearance.
+  Inspect rendered screenshots AND numerical layout. Check native library
+  blend modes, semantic colors and clipping after overrides. Native assets
+  may require review-instance adaptation; never edit their remote masters.
+- If content extends its immediate parent, distinguish intentional
+  cross-column layout from accidental overflow; verify the actual
+  enclosing content boundary and sibling collision. Clearly label
+  remaining risks. Do not hide overflow by clipping, shrinking type,
+  truncating or hardcoding a larger fixed height without an approved rule.
+- Ordinary visible overflow, missing text and unintended overlaps are
+  implementation issues: repair within authorised scope and re-render
+  all affected appearances before submitting. If not fixable within
+  scope, explicitly mark that item blocked, not ready. Report any
+  unresolved accessibility or localization checks separately.
+- When the designer adjusts an instance, inspect the actual updated
+  geometry and preserve the edit; propagate equivalent verified routine
+  corrections to affected review counterparts, not unrelated masters.
+- Final review must provide direct node links for each new master and
+  clearly distinguish master location from sample/appearance board.
 
 **Step 4. Recommend corrections.**
 
