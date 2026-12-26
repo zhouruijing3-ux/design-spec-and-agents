@@ -1,6 +1,6 @@
 # DSM — Digital Subscription Management
 
-**Version.** v0.5 (2026-12-26)
+**Version.** v0.6 (2026-12-26)
 **Status.** Draft
 **Owner.** Bernie Zhou
 
@@ -286,6 +286,38 @@ candidate, not a new universal notification token.
 visual and geometry preflight in both modes; direct node links for each
 master; no missing or clipped text or unsupported pass claims.
 Pending human batch acceptance.
+
+---
+
+**2026-12-26 — Mid-fi assembly batch 01 and populated text rendering**
+
+*What went wrong.* On the assembled Library and Monthly Report screens,
+some service/category labels and corresponding amounts were missing from
+the rendered image even though the instance text properties were populated.
+Component metadata alone did not establish visual correctness.
+
+*What was changed.* Created an independent [Page 5 assembly review](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=359-2240)
+for all 75 original screen states in 9 groups. Source Page 2 and Page 3
+masters were preserved. Applied 1,462 initial paint bindings and 69
+component substitutions across 35 screens. Loaded the relevant fonts and
+refreshed populated text overrides; Library and Monthly Report screenshots
+now visibly display the previously missing labels. Inspected representative
+Home, Library, Detail, Report, and Lock screen renders; initial direct-child
+bounds check found no out-of-screen children across all 75 frames.
+
+*Rule that prevents recurrence.* [Screen Assembly Agent](screen_assembly_agent.md)
+requires source-to-target mapping, populated rendered text checks (not
+metadata alone), native component reuse, visual regression, and explicit
+distinction between baseline styling, complete assembly and validated
+prototype. No need for separate approval for routine fixes within an
+authorised batch.
+
+*Status.* In progress, not accepted. Remaining inherited controls,
+typography/spacing normalization, localization, full Light/Dark application,
+nested overflow, source content consistency and prototype link regression
+remain open. The empty Home source has contradictory subscription/payment
+counts; no product data change made. Full mapping and evidence are in
+the Screen Assembly Agent.
 
 ---
 
