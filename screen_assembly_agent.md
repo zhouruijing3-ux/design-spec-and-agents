@@ -1,5 +1,5 @@
 # DSM — Mid-fi Screen Assembly Agent
-**Version:** v0.3 (2026-12-26)  
+**Version:** v0.4 (2026-12-26)  
 **Status:** BLOCKED — designer has paused screen assembly pending Component Traceability Audit.
 
 ## Inputs and boundary
@@ -112,3 +112,7 @@ Do not continue assembly until [component_traceability_audit.md](component_trace
 
 ## Planning revision prerequisite
 Read [component_planning_revision.md](component_planning_revision.md) and its recorded Human Approval first. Draft specimens are not masters. Do not proceed with batch repairs until the accepted planning rules are implemented in revised master pilots, source parity and regression are verified, and the designer accepts the pilot. No speculative components, decorative copy, or extra navigation. Present consolidated exceptions instead of asking designer to audit every screen.
+
+
+## Actual master lookup (2026-12-26)
+Use Page 3 group 18 candidates: details `392:1371`, grouped surface `392:1388`, cumulative chart `392:1626`, compact current-subscription row `392:2710`, native search `392:1499`. Do not replace the source right-aligned amount with stacked payment-row layout. Native sheet shell `392:1504` / `392:2693` is a fit trial only, not verified final business overlay. Keep current gate until exact source parity, native accessories, visual mode and state regression are verified. Refer to revised planning and audit agent, not new ad hoc instructions. All source product states and original interactions remain authoritative; no new destinations, duplicate decorations, or copy invented.
