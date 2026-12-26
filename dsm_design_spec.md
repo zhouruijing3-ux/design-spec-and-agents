@@ -1,6 +1,6 @@
 # DSM — Digital Subscription Management
 
-**Version.** v0.3 (2026-12-25)
+**Version.** v0.4 (2026-12-26)
 **Status.** Draft
 **Owner.** Bernie Zhou
 
@@ -188,11 +188,11 @@ Pending concept validation.
 
 | Artifact | Status |
 |---|---|
-| dsm_design_spec.md | Draft v0.3 |
+| dsm_design_spec.md | Draft v0.4 |
 | [dsm_visual_foundations.md](dsm_visual_foundations.md) | Draft v0.3; home appearance decision recorded |
-| [component_audit_agent.md](component_audit_agent.md) | Updated v0.4 |
-| Component audit report | Home batch accepted; other families pending |
-| Regression check report | [Home batch review](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=341-169); remaining stress cases pending |
+| [component_audit_agent.md](component_audit_agent.md) | Updated v0.5; one full-batch acceptance gate |
+| Component audit report | Home batch accepted; [Remaining masters](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=350-335), [appearance review](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=350-369), [native asset candidates](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=351-411); pending final acceptance |
+| Regression check report | [Home batch review](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=341-169); [remaining component layout evidence](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=351-1081); unresolved tests below |
 
 ---
 
@@ -228,6 +228,32 @@ Hug Contents behaviour and linked the draft visual foundations.
 Confirm component roles, layout behaviour, design stage and approval
 status before enforcing a rule. Test draft values without treating
 observed low-fi measurements as locked specifications.
+
+---
+
+**2026-12-26 — Batch scope and approval granularity**
+
+*What went wrong.* The agent treated the approved pilot as the starting point for repeated small approvals rather than implementing all independent in-scope families in the authorised batch.
+
+*What was changed.* Agent v0.5 authorises internal execution in groups while requiring a single consolidated final acceptance. Existing home masters and Page 2 are preserved. Native-first assets remain remote library instances, not new local copies.
+
+*Rule that prevents recurrence.* Read the repository before execution, establish and classify the full inventory, complete all independent work, surface only unresolved decisions, and report actual artifacts and limitations at one acceptance gate. The designer remains the decision-maker.
+
+### 2026-12-26 — Remaining batch evidence (pending human acceptance)
+
+| Family | Disposition / evidence |
+|---|---|
+| SectionHeader, TransactionRow, UpcomingCard, MetricCard | Reuse accepted home batch; not rebuilt. |
+| SubscriptionTile, SubscriptionIdentity, EmptyState, CategoryBarRow | New candidate masters and Light/Dark review. Existing semantic variables and text styles reused; 22/28 page-title style added. Logos remain placeholder swap instances. |
+| SpendingChart | Monthly comparison composition separate from home time-series; chart samples reflect existing prototype values, not live data. Category bar slot scales proportionally; automatic numeric-to-geometry binding and MetricCard integration unverified. |
+| Button, IconButton, TopBar, TabBar, ListRow, TextField, DatePicker, Keyboard, StatusBar, HomeIndicator, SystemReminder | Actual iOS/iPadOS 26 remote library instances on native review board; native source dimensions preserved. DSM navigation labels/icons and production interactions not yet wired. Notification text fit requires review. |
+| ChoiceRow, SelectableItem | Native Row instances with verified nested checkmark true/false; final content mapping/interaction pending. |
+| ScanProgress | Native progress indicator with DSM copy and cancel control composition; not running or interactive. |
+| AmountField | Native TextField candidate; currency selector, format and behavior not integrated. |
+| SearchField, Sheet | Imported sidebar search and inspector examples explicitly labelled references only; matching phone search and bottom-sheet implementation unresolved. |
+| Light/Dark | Custom candidates rendered in both DSM modes; native Colors Dark mode applied to subset and rendered; no blanket contrast or Dynamic Type compliance claim. |
+
+**Actual isolated responsive tests**: at grid widths 362/350/335 pt, Apple Music and Netflix tiles measure 175/169/161.5 pt wide respectively; both stay 112 pt tall with 15 pt type and one-line title. Extreme synthetic English service name wraps to 4 lines (80 pt text height), tile 160 pt versus neighbour 112 pt at 362 and 335 pt. Equal-height/single-line/readability conflict remains pending; do not silently shrink, truncate, or enforce new height values. Category bar sample ratio 68/108 remained approximately 0.62963 when width changed 330 → 318 → 303 pt (measured). Normal secondary label contrast, dark chart differentiation, notification clipping, full localization and Dynamic Type remain unverified or at risk. No screen assembly, real-device implementation, or production acceptance claimed.
 
 ---
 
