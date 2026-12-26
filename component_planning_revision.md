@@ -1,6 +1,6 @@
 # DSM — Component Planning Revision
-**Version:** v0.1 (2026-12-26)
-**Status:** PENDING HUMAN APPROVAL — planning proposals only. Assembly remains BLOCKED.
+**Version:** v0.2 (2026-12-26)
+**Status:** Candidate masters implemented; source and visual regression pending. Assembly remains BLOCKED.
 **Evidence:** [Component Traceability Audit](component_traceability_audit.md), original Figma Page 2 `232:2`, Page 3 `239:2`, candidate Mid-fi Page 5 `359:2240`.
 **Review specimens:** [Page 3 · 17 Component Planning Revision](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=388-1354). These are editable planning previews, not production masters, screens or prototype connections. Existing approved Home instances remain intact.
 
@@ -158,3 +158,17 @@ This is a planned role allocation, not a claim that every individual node/behavi
 - B: typography role weights, including Medium page heading vs Bold primary metric and Semibold row amount, candidate sizes above.
 - C: preserve original flow, no new navigation, no cancellation title dot, only source-name copy correction and restore existing states/actions in Mid-fi; confirm empty-state figures and notification source-copy rollback.
 - Record designer decision/exception in this file and reconcile visual foundations / component audit / screen assembly spec with accepted rules, then create and pilot revised masters. Remain blocked until pilot and targeted regression accepted before batch screen repairs. No speculative production changes during this review.
+
+
+## 6. Figma reconciliation batch (2026-12-26)
+Designer requested continuation, not another planning-only approval. Page 3 [18 · Traceability repairs](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=392-1368) contains actual local candidate masters. Page 2 and Page 5 were not modified by this batch.
+| Role | Disposition / actual Figma master | Validation status |
+|---|---|---|
+| SubscriptionDetailsGroup | CREATE `392:1371`; 9 text/boolean properties, configurable active/cancelled/provider content, reminder and preceding divider hidden together; no cancellation button | Three instance states tested; active height 222, provider 177; visual source data still must be bound at assembly. State expressed via text/boolean properties, not separate redundant provider masters. |
+| GroupedListCard | CREATE `392:1388`; optional header/title/count/description and 4 swappable nested row slots, optional visibility | Native account rows and compact current rows exercised; source-specific icon and interaction bindings required at assembly. Generic slots are finite, not arbitrary Figma child insertions; separator visibility must match each actual row count. |
+| SpendingChart/Cumulative | CREATE within existing SpendingChart family `392:1626`, Recorded `392:1477` and Empty `392:1489` | Source chart IDs `232:230`, `232:266`, `232:1854`: two states, not monthly comparison; fixed prototype data geometry, code must calculate actual data. |
+| TransactionRow/Current | EXTEND existing family `392:2710`; source `232:170`: name and right-aligned amount, 25pt icon, 44pt row, no date; preserve existing approved Home master `340:183` | Three swappable instances in group `392:1680` configured with correct service names and monthly amounts. The old row now has optional Show date default true; existing approved visuals unaffected by default. |
+| SearchField | NATIVE FIT `392:1499`, actual nested native Search Field, 362×44, localized 搜索订阅; suppress unsupported mic affordance | Visual fit trial, not wired search behavior. |
+| Sheet | NATIVE FIT `392:1504` and `392:2693` at 402×387/268; inspector background/toolbars inspected | Shell only; native Inspector has no arbitrary business-content slot; source bottom sheets are 248/268/336pt. Do not call full equivalence or invent navigation. Keep business content as external sibling, validate actual source padding and controls before use; if mismatch, wrap existing native shell or retain documented source-based composition. |
+
+The two new composition families and cumulative chart are actual candidates, plus one source-matched compact member of TransactionRow (not a new family). Existing monthly chart and nine candidate masters retained. No forced use of the old stacked TransactionRow for the current-subscription role. Visual specimens are not substitutes for live source data, source icons, exact prototype actions or final visual validation. Typography global conflict remains pending; preserve approved Home role styles and source planning Medium baseline for future trial. No further speculative scope or new files. Assembly remains blocked pending source/state and visual regression of revised candidates. 
