@@ -1,0 +1,160 @@
+# DSM — Component Planning Revision
+**Version:** v0.1 (2026-12-26)
+**Status:** PENDING HUMAN APPROVAL — planning proposals only. Assembly remains BLOCKED.
+**Evidence:** [Component Traceability Audit](component_traceability_audit.md), original Figma Page 2 `232:2`, Page 3 `239:2`, candidate Mid-fi Page 5 `359:2240`.
+**Review specimens:** [Page 3 · 17 Component Planning Revision](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=388-1354). These are editable planning previews, not production masters, screens or prototype connections. Existing approved Home instances remain intact.
+
+## 1. Coverage decisions
+The 22 initially planned families remain the inventory; they are not 22 newly approved masters. Preserve accepted Home pilot components and their exact overrides. Match existing native assets by semantic role, never merely by visual similarity. Create only missing composition candidates after approval.
+
+| Original family | Disposition |
+|---|---|
+| Button | Reconcile native action/destructive roles; no extra white container on cancellation. |
+| IconButton | Reconcile source actions and clipping; no invented plus. |
+| SectionHeader | Retain approved Home pilot; same role only. |
+| TopBar | Retain native-first candidate; reconcile header alignment and title roles. |
+| TabBar | Reuse; selected vs hover vs press distinct; all three tabs support appropriate same-role interaction. |
+| ListRow | Static value pair vs navigable action distinguished; optional subtitle/logo only when source needs them; no default chevron for static. |
+| SelectableItem | Preserve scan selection, source labels, checked and unchecked states. |
+| ChoiceRow | Preserve actual choice behavior and current value. |
+| TransactionRow | Retain approved Home row, amount/date styles; never invent date for current subscription list. |
+| SearchField | Match source search input and scope. |
+| TextField | Editable fields, placeholder and keyboard state preserved. |
+| AmountField | Editable amount and currency, source state preserved. |
+| SubscriptionTile | Existing category tile role; same-height tiles, one-line service name as approved; grid is layout, not new master. |
+| SubscriptionIdentity | Service logo/name/type header only; not the detail information card. |
+| MetricCard | Retain approved Home pilot; use where a metric really exists. |
+| UpcomingCard | Retain approved Home pilot; preserve empty vs populated. |
+| SpendingChart | Match actual source chart data/state; no invented values. |
+| CategoryBarRow | Reuse for source report breakdown only. |
+| EmptyState | Preserve true emptiness; no invented records. |
+| Sheet | Preserve source overlay content and dismissal; no new jump. |
+| ScanProgress | Preserve source progress and transitions. |
+| SystemReminder | Preserve source system notification content; reconcile copy divergence with designer. |
+
+### A1. New composition candidate: SubscriptionDetailsGroup
+19 of 22 source screens with a frame named 订阅信息 are detail/provider information contexts. The other 2 are editable manual forms, and 1 is a history context; they must not be collapsed into the same static component.
+- Properties: `State = Active | Cancelled`; `Status label`, `Amount`, `Renewal date or status`, `Payment source`, `Reminder value` as text; `ShowReminder` Boolean; source row visibility is authoritative. Provider is a context (no reminder and only the source rows), not a separate provider-name variant.
+- Composition: status/amount header, native/semantically static ListRow value pairs. No chevrons, hover, or click on these read-only rows. Cancellation action sits outside card. No trailing or orphan separators; separators only between visible rows. Do not turn a sheet into a screen.
+- Reference 402 canvas: left/right 20, group width 362, internal padding 16, inner width 330, radius 16, status-to-amount gap 4, amount-to-separator gap 8, rows min 44, 1pt separator only between rows; horizontal row text/values use flexible sizing and no clipping. Values can reflow if needed without overlap. Candidate, not approved system tokens.
+- Source examples: active/cancelled Tencent, NetEase, iCloud, manual subscriptions, provider screens. See audit pair list and Figma specimens 388:1361, 388:1379, 388:1397.
+
+### A2. New composition candidate: GroupedListCard
+Reusable surface for Home add-subscription and current-subscription group, and matching Data/account form surfaces.
+- Properties: optional title (text + show), description (text + show), count (text + show, preserve source binding), flexible row slot, empty content only when source is empty. Card owns padding/dividers; child rows own row semantics. Action, read-only, input and selection child roles remain distinct. No extra wrapper around standalone destructive action.
+- Home add: title + description + two original action rows. Home current: header/count, existing service name and amount (no fabricated dates), empty state where applicable. Data: use only where actual source surface matches. Editable manual form uses source TextField/AmountField/ChoiceRow, never static DetailsGroup. Historical record uses existing ListRow with optional subtitle/amount/logo only if pilot verifies semantic fit; otherwise document exception. Category grid remains layout.
+- Candidate surface tokens: width 362, padding/radius 16, row min 44, 1pt separator between visible rows only; source and accepted Home component values override if more specific.
+- Figma specimens are static and simplify icons; real production rows must reuse corresponding source-approved icons/controls, not the specimen placeholders.
+
+## 2. B — typography reconciliation proposal (approval required)
+Resolve Page 3 22/28 Medium vs GitHub v0.3 Bold. Retain Page 3 Medium baseline for page heading, not a blanket weight change.
+
+| Role | Size/line height (pt) | Weight |
+|---|---:|---|
+| Page heading | 22/28 | Medium |
+| Navigation title | 17/22 | Medium |
+| Section/card heading | 17/22 | Medium |
+| Body and static row label | 17/22 | Regular |
+| Category/secondary value and ordinary service row name | 15/20 | Regular |
+| Status/date secondary | 13/18 | Regular |
+| Detail amount | 20/25 | Medium |
+| Approved Home primary metric | 34/41 | Bold |
+| Approved Home TransactionRow amount | 13/22 | Semibold |
+| Approved Home TransactionRow date | 13/18 | Regular |
+
+Home TransactionRow name 15 Regular, amount 13 Semibold and date 13 Regular, tight 4-point title/amount gap as approved. Do not generalize to unrelated roles. Native controls follow their own native styles; SF Pro where available, Noto Sans SC for Chinese preview where appropriate. No global Bold or Regular replacement. Typography scale is a DSM proposal, not a claim these are all official Apple presets. Existing system light/dark approval retained. Update actual visual foundations only after acceptance.
+
+## 3. C — source parity and scope
+- Preserve original 75 Low-fi screens and their intent; no new page/second-page transition, no new product function. Source states with pagination/calendar are retained as existing states; 13 calendar states represent date/month data rather than 13 new component variants. Currency original three pages retained without new jumps.
+- Separate desktop hover/pressed/selected; restore original actions only within corresponding Mid-fi when scope is approved; do not link back into Page 2. No new behavior by assumption. Audit exact triggers, destination, variables, conditional branches, and overlay dismissal; current interaction counts are not functional proof.
+- Remove unwanted middle dots specifically from provider cancellation titles. Do not globally delete meaningful separators. Original source itself has mismatched Tencent copy on NetEase/iCloud guidance and confirm sheets (260:785, 260:834, 260:981, 260:1030). Proposal: parameterize by actual service name; do not change provider cancellation business logic. iCloud Apple-account source vs generic guidance unresolved; preserve existing flow pending any explicit scope change.
+- Empty Home contradictory source counts were previously adjusted in Mid-fi; designer must confirm 0/¥0/0 as empty preview and original binding semantics. Notification source label/time changed in Mid-fi; restore source copy unless explicitly approved otherwise. No-new email state must not display existing results.
+- Prior feedback: consistent Home header position, no painted scroll spacer, clear History section gap, matching font weight, clipped Library plus must be removed if not in source (or verified action if present), no outer white Cancel card. Verify actual source before fixing; inspect at reference and narrow widths, Light/Dark, empty and populated states.
+- Production acceptance requires screenshots and exact interaction regression, not only overflow/counts. All affected screens checked by Agent first; Human sees only decision/delta list and representative samples.
+
+## 4. Full source-screen planning coverage (75 rows)
+This is a planned role allocation, not a claim that every individual node/behavior is fully mapped or implemented. Use the linked trace audit for per-screen actual instances, findings and interaction counts. Inspect exact source child roles before substitution. No new roles/screen states implicitly authorized.
+
+| Source → target | Screen | Candidate reusable roles / source pattern |
+|---|---|---|
+| 232:4 → 359:2242 | 欢迎使用 | Page-local onboarding content, native/system assets, Button; no new page |
+| 232:20 → 359:2258 | 连接 Apple 账户 | Page-local onboarding content, native/system assets, Button; no new page |
+| 232:37 → 359:2277 | 首页 · 无订阅 | TopBar, TabBar, MetricCard, SpendingChart, UpcomingCard, SectionHeader, GroupedListCard, ListRow/TransactionRow (role-specific), EmptyState where applicable |
+| 232:114 → 359:2343 | 首页 · 已有订阅 | TopBar, TabBar, MetricCard, SpendingChart, UpcomingCard, SectionHeader, GroupedListCard, ListRow/TransactionRow (role-specific), EmptyState where applicable |
+| 232:221 → 359:2427 | 支出详情 · 完整记录 | TopBar, MetricCard, SpendingChart, SectionHeader, source-matched records or EmptyState |
+| 232:257 → 359:2465 | 支出详情 · 无付款记录 | TopBar, MetricCard, SpendingChart, SectionHeader, source-matched records or EmptyState |
+| 232:1738 → 359:2486 | 首页 · 手动新增后 | TopBar, TabBar, MetricCard, SpendingChart, UpcomingCard, SectionHeader, GroupedListCard, ListRow/TransactionRow (role-specific), EmptyState where applicable |
+| 232:1845 → 359:2576 | 支出详情 · 仅有付款记录 | TopBar, MetricCard, SpendingChart, SectionHeader, source-matched records or EmptyState |
+| 232:277 → 359:2624 | 订阅库 · 已有订阅 | TopBar, TabBar, SearchField, SubscriptionTile, category grid layout, ListRow, EmptyState where applicable |
+| 232:317 → 359:2671 | 订阅库 · 空状态 | TopBar, TabBar, SearchField, SubscriptionTile, category grid layout, ListRow, EmptyState where applicable |
+| 232:346 → 359:2701 | 历史订阅 · 空状态 | TopBar, ListRow (source status/amount), EmptyState where applicable |
+| 232:365 → 359:2722 | 历史订阅 · 已取消记录 | TopBar, ListRow (source status/amount), EmptyState where applicable |
+| 232:390 → 359:2749 | 邮箱识别 · 未连接 | TopBar, ListRow / SelectableItem according to source action, Button |
+| 232:468 → 359:2783 | 邮箱登录 | TopBar, TextField, native keyboard as present, Button |
+| 232:480 → 359:2797 | 邮箱访问授权 | TopBar, source permission content, Button/native permission UI |
+| 232:495 → 359:2814 | 邮箱选择 · 已连接一个 | TopBar, ListRow / SelectableItem according to source action, Button |
+| 232:573 → 359:2837 | 添加第二个邮箱 · 服务商 | TopBar, ListRow / SelectableItem according to source action, Button |
+| 232:602 → 359:2868 | 邮箱选择 · 已连接两个 | TopBar, ListRow / SelectableItem according to source action, Button |
+| 232:680 → 359:2898 | 正在识别 | ScanProgress, source navigation/control |
+| 232:690 → 359:2910 | 确认识别结果 · 选中两项 | TopBar, SelectableItem, Button, source selection state |
+| 232:713 → 359:2935 | 确认识别结果 · 未选中 | TopBar, SelectableItem, Button, source selection state |
+| 232:735 → 359:2961 | 添加订阅 · 入口 | TopBar, ListRow/ChoiceRow, Button |
+| 232:784 → 359:3012 | 添加订阅 · 初始表单 | TopBar, GroupedListCard surface where applicable, editable TextField/AmountField/ChoiceRow, Button |
+| 232:819 → 359:3051 | 选择类别 | TopBar, ChoiceRow, Button if source |
+| 232:829 → 359:3063 | 输入名称 | TopBar, TextField, native keyboard |
+| 232:991 → 359:3107 | 输入金额 | TopBar, AmountField, native keyboard |
+| 232:1031 → 359:3149 | 选择货币 | TopBar, ChoiceRow/ListRow, source pagination |
+| 232:1078 → 359:3198 | 选择付款周期 | TopBar, ChoiceRow, Button if source |
+| 232:1091 → 359:3213 | 选择下次续订日期 | TopBar, native calendar/DatePicker; month is state/data |
+| 232:1151 → 359:3275 | 添加订阅 · 已完成表单 | TopBar, GroupedListCard surface where applicable, editable TextField/AmountField/ChoiceRow, Button |
+| 232:1186 → 359:3314 | 使用 Siri 添加 · 概念 | Native/system concept, Button if present; no invented functionality |
+| 232:1210 → 359:3340 | 订阅详情 · 腾讯视频 | TopBar, SubscriptionIdentity, SubscriptionDetailsGroup, Button if present, Sheet if source calls for it |
+| 232:1248 → 359:3380 | 取消引导 · 第三方收费 | TopBar, source background/detail group where present, Sheet/overlay and Button; preserve source states |
+| 232:1285 → 359:3419 | 取消后返回确认 | TopBar, source background/detail group where present, Sheet/overlay and Button; preserve source states |
+| 232:1322 → 359:3458 | 订阅详情 · 已取消续订 | TopBar, SubscriptionIdentity, SubscriptionDetailsGroup, Button if present, Sheet if source calls for it |
+| 232:1358 → 359:3496 | 订阅详情 · 手动新增 | TopBar, SubscriptionIdentity, SubscriptionDetailsGroup, Button if present, Sheet if source calls for it |
+| 232:1396 → 359:3539 | 手动新增 · 已知取消入口 | TopBar, source background/detail group where present, Sheet/overlay and Button; preserve source states |
+| 232:1435 → 359:3580 | 手动新增 · 未知取消入口 | TopBar, source background/detail group where present, Sheet/overlay and Button; preserve source states |
+| 232:1473 → 359:3620 | 数据 | TopBar, TabBar, SectionHeader, GroupedListCard, ListRow |
+| 232:1505 → 359:3657 | Apple 账户 | TopBar, GroupedListCard/ListRow, EmptyState/Button where applicable |
+| 232:1526 → 359:3680 | 电子邮件账户 · 未连接 | TopBar, GroupedListCard/ListRow, EmptyState/Button where applicable |
+| 232:1571 → 359:3707 | 电子邮件账户 · 已连接两个 | TopBar, GroupedListCard/ListRow, EmptyState/Button where applicable |
+| 232:1616 → 359:3740 | 订阅记录 | TopBar, SectionHeader, source record rows, EmptyState where applicable |
+| 232:1648 → 359:3766 | 月度报告 · 入口 | TopBar, MetricCard/SpendingChart/CategoryBarRow if source role matches, SectionHeader, ListRow |
+| 232:1674 → 359:3796 | 月度报告 · 2026年11月 | TopBar, MetricCard/SpendingChart/CategoryBarRow if source role matches, SectionHeader, ListRow |
+| 232:1723 → 359:3847 | 系统锁屏 · 续订提醒 | SystemReminder, native system assets |
+| 260:705 → 359:3863 | 订阅详情 · 网易云音乐 | TopBar, SubscriptionIdentity, SubscriptionDetailsGroup, Button if present, Sheet if source calls for it |
+| 260:755 → 359:3903 | 取消引导 · 网易云音乐 | TopBar, source background/detail group where present, Sheet/overlay and Button; preserve source states |
+| 260:804 → 359:3942 | 取消后返回确认 · 网易云音乐 | TopBar, source background/detail group where present, Sheet/overlay and Button; preserve source states |
+| 260:853 → 359:3981 | 已取消续订 · 网易云音乐 | TopBar, SubscriptionIdentity, SubscriptionDetailsGroup, Button if present, Sheet if source calls for it |
+| 260:901 → 359:4019 | 订阅详情 · iCloud+ | TopBar, SubscriptionIdentity, SubscriptionDetailsGroup, Button if present, Sheet if source calls for it |
+| 260:951 → 359:4059 | 取消引导 · iCloud+ | TopBar, source background/detail group where present, Sheet/overlay and Button; preserve source states |
+| 260:1000 → 359:4098 | 取消后返回确认 · iCloud+ | TopBar, source background/detail group where present, Sheet/overlay and Button; preserve source states |
+| 260:1049 → 359:4137 | 已取消续订 · iCloud+ | TopBar, SubscriptionIdentity, SubscriptionDetailsGroup, Button if present, Sheet if source calls for it |
+| 260:1097 → 359:4175 | 服务商取消操作 · 腾讯视频 | TopBar, SubscriptionIdentity, SubscriptionDetailsGroup (no reminder; source rows only), Button outside group |
+| 260:1147 → 359:4215 | 服务商取消操作 · 网易云音乐 | TopBar, SubscriptionIdentity, SubscriptionDetailsGroup (no reminder; source rows only), Button outside group |
+| 260:1197 → 359:4255 | 服务商取消操作 · iCloud+ | TopBar, SubscriptionIdentity, SubscriptionDetailsGroup (no reminder; source rows only), Button outside group |
+| 260:1247 → 359:4295 | 历史订阅 · 动态取消记录 | TopBar, ListRow (source status/amount), EmptyState where applicable |
+| 260:1304 → 359:4342 | 手动新增 · 已取消续订 | TopBar, SubscriptionIdentity, SubscriptionDetailsGroup, Button if present, Sheet if source calls for it |
+| 260:1352 → 359:4380 | 选择货币 · 2/3 | TopBar, ChoiceRow/ListRow, source pagination |
+| 260:1413 → 359:4431 | 选择货币 · 3/3 | TopBar, ChoiceRow/ListRow, source pagination |
+| 260:1474 → 359:4482 | 电子邮件账户 · 已连接一个 | TopBar, GroupedListCard/ListRow, EmptyState/Button where applicable |
+| 263:858 → 359:4515 | 邮箱识别 · 无新增（保留现有订阅） | TopBar, EmptyState, Button; preserve existing records, no visible fabricated results |
+| 264:1103 → 359:4540 | 选择下次续订日期 · 2027年1月 | TopBar, native calendar/DatePicker; month is state/data |
+| 264:1270 → 359:4621 | 选择下次续订日期 · 2027年2月 | TopBar, native calendar/DatePicker; month is state/data |
+| 264:1428 → 359:4696 | 选择下次续订日期 · 2027年3月 | TopBar, native calendar/DatePicker; month is state/data |
+| 264:1595 → 359:4777 | 选择下次续订日期 · 2027年4月 | TopBar, native calendar/DatePicker; month is state/data |
+| 264:1759 → 359:4856 | 选择下次续订日期 · 2027年5月 | TopBar, native calendar/DatePicker; month is state/data |
+| 264:1926 → 359:4937 | 选择下次续订日期 · 2027年6月 | TopBar, native calendar/DatePicker; month is state/data |
+| 264:2090 → 359:5016 | 选择下次续订日期 · 2027年7月 | TopBar, native calendar/DatePicker; month is state/data |
+| 264:2257 → 359:5097 | 选择下次续订日期 · 2027年8月 | TopBar, native calendar/DatePicker; month is state/data |
+| 264:2424 → 359:5178 | 选择下次续订日期 · 2027年9月 | TopBar, native calendar/DatePicker; month is state/data |
+| 264:2588 → 359:5257 | 选择下次续订日期 · 2027年10月 | TopBar, native calendar/DatePicker; month is state/data |
+| 264:2755 → 359:5338 | 选择下次续订日期 · 2027年11月 | TopBar, native calendar/DatePicker; month is state/data |
+| 264:2919 → 359:5417 | 选择下次续订日期 · 2027年12月 | TopBar, native calendar/DatePicker; month is state/data |
+
+## 5. Human approval gate
+- A: both proposed groups and their role boundaries; inspect six representative previews and preserve previously approved Home pilot.
+- B: typography role weights, including Medium page heading vs Bold primary metric and Semibold row amount, candidate sizes above.
+- C: preserve original flow, no new navigation, no cancellation title dot, only source-name copy correction and restore existing states/actions in Mid-fi; confirm empty-state figures and notification source-copy rollback.
+- Record designer decision/exception in this file and reconcile visual foundations / component audit / screen assembly spec with accepted rules, then create and pilot revised masters. Remain blocked until pilot and targeted regression accepted before batch screen repairs. No speculative production changes during this review.
