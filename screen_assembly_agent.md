@@ -1,0 +1,101 @@
+# DSM — Mid-fi Screen Assembly Agent
+**Version:** v0.1 (2026-12-26)  
+**Status:** Draft — first batch in progress
+
+## Inputs and boundary
+Read latest `dsm_design_spec.md`, `dsm_visual_foundations.md`, `component_audit_agent.md`, the actual Page 2 source and Page 3 component library. Draft visual values are candidates, not approved global rules. Preserve the approved product scope (no AI-assisted subscription recommendations; user decides). Work in a separate review page; never overwrite source or remote library masters. No repeated approval for routine work inside an authorised batch.
+
+## Execution
+1. Inventory every source screen and state, map source to target; group repeated states by workflow.
+2. Populate existing DSM/native components (not new detached replicas), reuse tokens, preserve text, amount, dates, selection, states, hierarchy and actions. If no safe component match exists, retain source control and flag it as provisional.
+3. Apply visual foundation candidates consistently: 402×874 reference, page margin 20/content 362, semantic typography and spacing, light/dark appearance. Never adopt a low-fi measurement as a new approved token.
+4. Validate populated instances, not just component definitions. Load all fonts before changing text, confirm labels are actually rendered (overrides can be nonempty in metadata but invisible in screenshots), measure title and amount fit and verify gap/padding/overflow. Repair routine faults and rerender. Keep long-content and responsive tests distinct from nominal tests.
+5. Check all flows, both appearance modes, localization, Dynamic Type, touch-target size, contrast, scroll and safe areas. Record actual evidence and unresolved items. Distinguish top-level geometry test from nested and rendered checks. Do not mark a screen or batch complete on cloning or paint binding alone.
+6. Preserve existing interaction intent; remap and validate prototype links in a separate pass before claiming a clickable prototype. Keep unresolved product decisions in one decision queue; only request approvals for material decisions, then final acceptance once.
+7. Record defect, remedy and recurrence-prevention rule in the spec; provide direct Figma links, verification scope and remaining work.
+
+## Batch 01 — 2026-12-26
+- Page 2 source: 232:2; Page 5 review: [359:2240](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=359-2240).
+- 75 screens in 9 groups copied without overwriting source; 1,462 initial paint bindings. 69 component substitutions (65 first pass + 4 native data rows); 35 screens contain substitutions, others retain baseline controls. All 75 checked for direct-child bounds before final 4 substitutions; no out-of-bounds direct children detected. Nested, visual and interaction checks still open.
+- Selected screenshots: Home 359:2343, Library 359:2624, Detail 359:3340, Report 359:3796, Lock screen 359:3847. Library/change-category labels absent on initial renders despite nonempty property values; loaded fonts and rewrote text overrides, verified library and report re-renders.
+- Remaining: native toolbar/tab/search/form/calendar/keyboard and other inherited controls, complete typography and spacing normalization, icon assets, full text/geometry and dark-mode regression, source A/B consistency, prototype remapping. The empty Home source includes conflicting counts/payment totals; preserve source and await designer decision before any data changes.
+- Status: **In progress, not final acceptance**. Light baseline and dark lock-screen example only; full dual appearance not verified.
+
+## Source → review screen map
+| Flow | Screen | Source ID | Review ID |
+|---|---|---|---|
+| 01 · 首次进入 | 欢迎使用 | 232:4 | 359:2242 |
+| 01 · 首次进入 | 连接 Apple 账户 | 232:20 | 359:2258 |
+| 02 · 首页与支出 | 首页 · 无订阅 | 232:37 | 359:2277 |
+| 02 · 首页与支出 | 首页 · 已有订阅 | 232:114 | 359:2343 |
+| 02 · 首页与支出 | 支出详情 · 完整记录 | 232:221 | 359:2427 |
+| 02 · 首页与支出 | 支出详情 · 无付款记录 | 232:257 | 359:2465 |
+| 02 · 首页与支出 | 首页 · 手动新增后 | 232:1738 | 359:2486 |
+| 02 · 首页与支出 | 支出详情 · 仅有付款记录 | 232:1845 | 359:2576 |
+| 03 · 订阅库 | 订阅库 · 已有订阅 | 232:277 | 359:2624 |
+| 03 · 订阅库 | 订阅库 · 空状态 | 232:317 | 359:2671 |
+| 03 · 订阅库 | 历史订阅 · 空状态 | 232:346 | 359:2701 |
+| 03 · 订阅库 | 历史订阅 · 已取消记录 | 232:365 | 359:2722 |
+| 04 · 邮箱识别 | 邮箱识别 · 未连接 | 232:390 | 359:2749 |
+| 04 · 邮箱识别 | 邮箱登录 | 232:468 | 359:2783 |
+| 04 · 邮箱识别 | 邮箱访问授权 | 232:480 | 359:2797 |
+| 04 · 邮箱识别 | 邮箱选择 · 已连接一个 | 232:495 | 359:2814 |
+| 04 · 邮箱识别 | 添加第二个邮箱 · 服务商 | 232:573 | 359:2837 |
+| 04 · 邮箱识别 | 邮箱选择 · 已连接两个 | 232:602 | 359:2868 |
+| 04 · 邮箱识别 | 正在识别 | 232:680 | 359:2898 |
+| 04 · 邮箱识别 | 确认识别结果 · 选中两项 | 232:690 | 359:2910 |
+| 04 · 邮箱识别 | 确认识别结果 · 未选中 | 232:713 | 359:2935 |
+| 05 · 手动添加 | 添加订阅 · 入口 | 232:735 | 359:2961 |
+| 05 · 手动添加 | 添加订阅 · 初始表单 | 232:784 | 359:3012 |
+| 05 · 手动添加 | 选择类别 | 232:819 | 359:3051 |
+| 05 · 手动添加 | 输入名称 | 232:829 | 359:3063 |
+| 05 · 手动添加 | 输入金额 | 232:991 | 359:3107 |
+| 05 · 手动添加 | 选择货币 | 232:1031 | 359:3149 |
+| 05 · 手动添加 | 选择付款周期 | 232:1078 | 359:3198 |
+| 05 · 手动添加 | 选择下次续订日期 | 232:1091 | 359:3213 |
+| 05 · 手动添加 | 添加订阅 · 已完成表单 | 232:1151 | 359:3275 |
+| 05 · 手动添加 | 使用 Siri 添加 · 概念 | 232:1186 | 359:3314 |
+| 06 · 订阅详情与取消 | 订阅详情 · 腾讯视频 | 232:1210 | 359:3340 |
+| 06 · 订阅详情与取消 | 取消引导 · 第三方收费 | 232:1248 | 359:3380 |
+| 06 · 订阅详情与取消 | 取消后返回确认 | 232:1285 | 359:3419 |
+| 06 · 订阅详情与取消 | 订阅详情 · 已取消续订 | 232:1322 | 359:3458 |
+| 06 · 订阅详情与取消 | 订阅详情 · 手动新增 | 232:1358 | 359:3496 |
+| 06 · 订阅详情与取消 | 手动新增 · 已知取消入口 | 232:1396 | 359:3539 |
+| 06 · 订阅详情与取消 | 手动新增 · 未知取消入口 | 232:1435 | 359:3580 |
+| 07 · 数据与报告 | 数据 | 232:1473 | 359:3620 |
+| 07 · 数据与报告 | Apple 账户 | 232:1505 | 359:3657 |
+| 07 · 数据与报告 | 电子邮件账户 · 未连接 | 232:1526 | 359:3680 |
+| 07 · 数据与报告 | 电子邮件账户 · 已连接两个 | 232:1571 | 359:3707 |
+| 07 · 数据与报告 | 订阅记录 | 232:1616 | 359:3740 |
+| 07 · 数据与报告 | 月度报告 · 入口 | 232:1648 | 359:3766 |
+| 07 · 数据与报告 | 月度报告 · 2026年11月 | 232:1674 | 359:3796 |
+| 08 · 续订提醒 | 系统锁屏 · 续订提醒 | 232:1723 | 359:3847 |
+| 09 · V2 交互补充状态（用于原型） | 订阅详情 · 网易云音乐 | 260:705 | 359:3863 |
+| 09 · V2 交互补充状态（用于原型） | 取消引导 · 网易云音乐 | 260:755 | 359:3903 |
+| 09 · V2 交互补充状态（用于原型） | 取消后返回确认 · 网易云音乐 | 260:804 | 359:3942 |
+| 09 · V2 交互补充状态（用于原型） | 已取消续订 · 网易云音乐 | 260:853 | 359:3981 |
+| 09 · V2 交互补充状态（用于原型） | 订阅详情 · iCloud+ | 260:901 | 359:4019 |
+| 09 · V2 交互补充状态（用于原型） | 取消引导 · iCloud+ | 260:951 | 359:4059 |
+| 09 · V2 交互补充状态（用于原型） | 取消后返回确认 · iCloud+ | 260:1000 | 359:4098 |
+| 09 · V2 交互补充状态（用于原型） | 已取消续订 · iCloud+ | 260:1049 | 359:4137 |
+| 09 · V2 交互补充状态（用于原型） | 服务商取消操作 · 腾讯视频 | 260:1097 | 359:4175 |
+| 09 · V2 交互补充状态（用于原型） | 服务商取消操作 · 网易云音乐 | 260:1147 | 359:4215 |
+| 09 · V2 交互补充状态（用于原型） | 服务商取消操作 · iCloud+ | 260:1197 | 359:4255 |
+| 09 · V2 交互补充状态（用于原型） | 历史订阅 · 动态取消记录 | 260:1247 | 359:4295 |
+| 09 · V2 交互补充状态（用于原型） | 手动新增 · 已取消续订 | 260:1304 | 359:4342 |
+| 09 · V2 交互补充状态（用于原型） | 选择货币 · 2/3 | 260:1352 | 359:4380 |
+| 09 · V2 交互补充状态（用于原型） | 选择货币 · 3/3 | 260:1413 | 359:4431 |
+| 09 · V2 交互补充状态（用于原型） | 电子邮件账户 · 已连接一个 | 260:1474 | 359:4482 |
+| 09 · V2 交互补充状态（用于原型） | 邮箱识别 · 无新增（保留现有订阅） | 263:858 | 359:4515 |
+| 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年1月 | 264:1103 | 359:4540 |
+| 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年2月 | 264:1270 | 359:4621 |
+| 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年3月 | 264:1428 | 359:4696 |
+| 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年4月 | 264:1595 | 359:4777 |
+| 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年5月 | 264:1759 | 359:4856 |
+| 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年6月 | 264:1926 | 359:4937 |
+| 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年7月 | 264:2090 | 359:5016 |
+| 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年8月 | 264:2257 | 359:5097 |
+| 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年9月 | 264:2424 | 359:5178 |
+| 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年10月 | 264:2588 | 359:5257 |
+| 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年11月 | 264:2755 | 359:5338 |
+| 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年12月 | 264:2919 | 359:5417 |
