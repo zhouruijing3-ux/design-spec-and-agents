@@ -1,5 +1,5 @@
 # DSM — Mid-fi Screen Assembly Agent
-**Version:** v0.2 (2026-12-26)  
+**Version:** v0.3 (2026-12-26)  
 **Status:** BLOCKED — designer has paused screen assembly pending Component Traceability Audit.
 
 ## Inputs and boundary
@@ -108,3 +108,7 @@ Do not continue assembly until [component_traceability_audit.md](component_trace
 | 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年10月 | 264:2588 | 359:5257 |
 | 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年11月 | 264:2755 | 359:5338 |
 | 09 · V2 交互补充状态（用于原型） | 选择下次续订日期 · 2027年12月 | 264:2919 | 359:5417 |
+
+
+## Planning revision prerequisite
+Read [component_planning_revision.md](component_planning_revision.md) and its recorded Human Approval first. Draft specimens are not masters. Do not proceed with batch repairs until the accepted planning rules are implemented in revised master pilots, source parity and regression are verified, and the designer accepts the pilot. No speculative components, decorative copy, or extra navigation. Present consolidated exceptions instead of asking designer to audit every screen.
