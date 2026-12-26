@@ -1,6 +1,6 @@
 # DSM — Digital Subscription Management
 
-**Version.** v0.4 (2026-12-26)
+**Version.** v0.5 (2026-12-26)
 **Status.** Draft
 **Owner.** Bernie Zhou
 
@@ -188,9 +188,9 @@ Pending concept validation.
 
 | Artifact | Status |
 |---|---|
-| dsm_design_spec.md | Draft v0.4 |
+| dsm_design_spec.md | Draft v0.5 |
 | [dsm_visual_foundations.md](dsm_visual_foundations.md) | Draft v0.3; home appearance decision recorded |
-| [component_audit_agent.md](component_audit_agent.md) | Updated v0.5; one full-batch acceptance gate |
+| [component_audit_agent.md](component_audit_agent.md) | Updated v0.6; mandatory populated-instance visual and geometry preflight |
 | Component audit report | Home batch accepted; [Remaining masters](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=350-335), [appearance review](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=350-369), [native asset candidates](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=351-411); pending final acceptance |
 | Regression check report | [Home batch review](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=341-169); [remaining component layout evidence](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=351-1081); unresolved tests below |
 
@@ -254,6 +254,38 @@ observed low-fi measurements as locked specifications.
 | Light/Dark | Custom candidates rendered in both DSM modes; native Colors Dark mode applied to subset and rendered; no blanket contrast or Dynamic Type compliance claim. |
 
 **Actual isolated responsive tests**: at grid widths 362/350/335 pt, Apple Music and Netflix tiles measure 175/169/161.5 pt wide respectively; both stay 112 pt tall with 15 pt type and one-line title. Extreme synthetic English service name wraps to 4 lines (80 pt text height), tile 160 pt versus neighbour 112 pt at 362 and 335 pt. Equal-height/single-line/readability conflict remains pending; do not silently shrink, truncate, or enforce new height values. Category bar sample ratio 68/108 remained approximately 0.62963 when width changed 330 → 318 → 303 pt (measured). Normal secondary label contrast, dark chart differentiation, notification clipping, full localization and Dynamic Type remain unverified or at risk. No screen assembly, real-device implementation, or production acceptance claimed.
+
+---
+
+**2026-12-26 — Notification collapsed overflow and appearance correction**
+
+*What went wrong.* The imported collapsed notification used fixed 17.5 pt
+body height for a two-line localized 15 pt message, with 0 pt title/body
+gap, producing out-of-card overflow. Native Light preview also rendered
+white titles/body on a white surface and its timestamp used LINEAR_DODGE,
+making it invisible. Agent delivered a board without resolving these
+ordinary visible errors.
+
+*What was changed.* Designer manually adjusted the Dark review instance
+([351:1422](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=351-1422)).
+Agent measured the resulting 8 pt title/body gap, two-line 36 pt body
+(15 pt text, 18 pt line height), 85.5 pt total height, 12 pt vertical and
+14 pt horizontal padding, and 10 pt icon/content gap. The equivalent
+layout adjustment was propagated to the Light review instance
+([351:757](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=351-757)).
+Light title/body use DSM primary label; Light timestamp blend set NORMAL;
+Dark timestamp readability improved. Both review screenshots now show
+all sample content, including time. Remote library master not changed.
+Body width 309.67 pt exceeds the 241.67 pt title/description stack but
+fits the enclosing 309.67 pt content area and is below the sibling time;
+current sample visually fits, structural intent/long localization and
+Dynamic Type remain unverified. 8 pt gap is observed designer-edited
+candidate, not a new universal notification token.
+
+*Rule that prevents recurrence.* Agent v0.6 requires actual populated-instance
+visual and geometry preflight in both modes; direct node links for each
+master; no missing or clipped text or unsupported pass claims.
+Pending human batch acceptance.
 
 ---
 
