@@ -1,7 +1,7 @@
 
 # Component Audit Agent
 
-**Version:** v0.4 (2026-12-25)
+**Version:** v0.5 (2026-12-26)
 
 Use this agent after the project design specification and visual
 foundations exist. Evaluate Figma components against approved rules
@@ -83,13 +83,31 @@ For an explicitly authorised component batch:
   IDs and locations, reused assets, regression evidence, unresolved
   decisions, and verification limits. Request final acceptance once.
 
-Current DSM batch (designer authorised 2026-12-25): SectionHeader,
-TransactionRow, UpcomingCard, MetricCard for the home screen. The
-TransactionRow pilot passes ordinary 330 pt reference examples with
-the 15/13 pt candidate typography and compact 4 pt vertical gap.
-Retain the pending extreme-name, narrower-width and accessibility
-decisions. Keep Page 2 and the original pilot untouched; batch
-implementation is a review candidate, not production acceptance.
+Current DSM scope (designer authorised 2026-12-26): all remaining
+components in the Page 3 inventory and native asset mappings. Home
+components 11/12 (SectionHeader, TransactionRow, UpcomingCard,
+MetricCard) are accepted and must be reused, not rebuilt. Keep
+Page 2 and the original pilot untouched. Reuse the accepted iOS
+semantic color modes and applicable text/spacing tokens.
+
+Full-inventory execution policy (designer feedback):
+- One authorization covers the full defined inventory, not a three-item
+  batch. Internal dependency groups are execution details, not new
+  human approval gates. Deliver one consolidated review after all
+  independent in-scope work is complete.
+- Classify each inventory item: existing reusable component, custom
+  component, native asset, composition/pattern, or unresolved.
+  Prefer verified official iOS assets and existing components over
+  recreating native controls; verify actual variant/property fit.
+- Build custom components only when recurring structure or semantics
+  warrant them. Use slots and nested instances for compositions.
+  Distinguish native asset examples from verified production behaviors.
+- If no verified native match exists, record a gap and continue other
+  work. Never substitute a fake native control or claim a match without
+  inspecting its asset. Do not introduce variants merely to fill a matrix.
+- Keep all previous acceptance decisions. Report pending name overflow,
+  full Dynamic Type, accessibility and real-device checks separately.
+  Draft geometry remains a candidate until tested and accepted.
 
 ## Instructions
 
