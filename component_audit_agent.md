@@ -1,7 +1,7 @@
 
 # Component Audit Agent
 
-**Version:** v0.6 (2026-12-26)
+**Version:** v0.7 (2026-12-26)
 
 Use this agent after the project design specification and visual
 foundations exist. Evaluate Figma components against approved rules
@@ -311,3 +311,7 @@ the approval status of unvalidated visual values.
 - Accepted / Rejected / Pending
 - Remaining issues
 - Verification limitations
+
+
+## Mandatory source-to-master coverage gate (v0.7)
+Before creating or assembling screens, audit the entire approved source set against the actual Figma library, not just component names in planning. For every reusable role record source ID(s), actual master/variant ID, reusable property contract, exact content/layout semantics, state and interaction coverage, and disposition REUSE / EXTEND / CREATE / NATIVE FIT CHECK / DOCUMENTED EXCEPTION. A planning specimen is not a master. Reuse only when layout and semantic role match, including amount position, date visibility, source icons, action accessibility and separators. Never force an existing family onto a different structure. If an existing source role requires a different layout, add a member of the existing family and preserve prior masters. Check native asset property defaults for unwanted decorative accessories, labels, actions or mic; strip only unsupported source elements. Test source-reference state(s), narrow widths, long text, Light/Dark, empty-state and nested property overrides; do not equate component counts or geometry with visual acceptance. Record known gaps and test results explicitly. Agent owns the full audit and fixes; designer reviews consolidated visual result and genuine product decisions, not reusable-component discovery. No batch assembly before the documented pilot passes; preserve Figma Page 2 and source interaction mapping.
