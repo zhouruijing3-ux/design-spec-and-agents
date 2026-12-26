@@ -1,9 +1,18 @@
 # DSM — Mid-fi Screen Assembly Agent
-**Version:** v0.1 (2026-12-26)  
-**Status:** Draft — first batch in progress
+**Version:** v0.2 (2026-12-26)  
+**Status:** BLOCKED — designer has paused screen assembly pending Component Traceability Audit.
 
 ## Inputs and boundary
 Read latest `dsm_design_spec.md`, `dsm_visual_foundations.md`, `component_audit_agent.md`, the actual Page 2 source and Page 3 component library. Draft visual values are candidates, not approved global rules. Preserve the approved product scope (no AI-assisted subscription recommendations; user decides). Work in a separate review page; never overwrite source or remote library masters. No repeated approval for routine work inside an authorised batch.
+
+## Mandatory pre-assembly gate — Component Traceability Audit
+Do not continue assembly until [component_traceability_audit.md](component_traceability_audit.md) has been reconciled and the designer accepts the corrected planning and visual foundations.
+1. Trace every source screen and functional region to its planned component, actual master/instance and target screen. Explicitly mark missing, redundant, unauthorized, incorrect replacement and lost/misrouted interactions.
+2. Review composition-level gaps, including SubscriptionDetailsGroup (read-only amount/status and static value rows); do not mistake a ListRow or SubscriptionIdentity for a complete information group. Verify grouping, variant/state boundaries, separator ownership, padding and text roles before build.
+3. Compare actual Page 3 planning and repository token approval. Page 3 22/28 Medium vs GitHub Bold is a pending conflict, not authorization to apply Bold. Preserve copy; designer requested removing the middle dot from provider cancellation title. Never add unapproved transitions, headings or decorative markers.
+4. Review hidden/visible state parity and actual interactions, including original conditional branches, variable binding and Page 2→Page 5 target mapping; do not assume a cloned interaction remains valid. Desktop hover is a feedback state, not a selected state or extra navigation. Verify actual rendered behavior.
+5. Batch repairs after designer decisions, then re-run traceability and visual/prototype regression; require consolidated human acceptance before resuming assembly.
+6. The latest designer instruction pauses Mid-fi assembly. Only audit and explicit corrective changes approved within the reconciliation are allowed; no new page/variant creation or automated global typography changes.
 
 ## Execution
 1. Inventory every source screen and state, map source to target; group repeated states by workflow.
