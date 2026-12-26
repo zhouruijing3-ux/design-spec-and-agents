@@ -1,7 +1,7 @@
 # DSM — Digital Subscription Management
 
-**Version.** v0.6 (2026-12-26)
-**Status.** Draft
+**Version.** v0.7 (2026-12-26)
+**Status.** Draft — Mid-fi assembly blocked pending Component Traceability Audit
 **Owner.** Bernie Zhou
 
 ---
@@ -318,6 +318,18 @@ nested overflow, source content consistency and prototype link regression
 remain open. The empty Home source has contradictory subscription/payment
 counts; no product data change made. Full mapping and evidence are in
 the Screen Assembly Agent.
+
+---
+
+**2026-12-26 — Designer rejects current Mid-fi quality; traceability gate**
+
+*What went wrong.* Inherited and newly composed screen regions did not consistently trace back to the planning matrix: subscription detail information groups were not explicitly planned as compositions, plus controls clipped, a scroll spacer rendered, destructive actions had redundant white wrappers, typography weight conflicted between Page 3 and the repository, and several original click targets were lost or still linked to Low-fi. The designer also explicitly requested removing the middle dot from provider cancellation titles and no unintended page jumps.
+
+*What was changed before pause.* Targeted Page 5 visual fixes: 3 Home header offsets and scroll spacer paints, 3 library plus layouts, 2 history gaps, 15 cancel wrappers; native row/metric/tile click recovery and tab hover checks. 63 tab targets read back with hover; actual live prototype and full dark mode not verified. Empty Home preview changed to zero values and empty-specific count unbound, pending designer review. Hover preview variables reset false. Page 2 and Page 3 remain intact. These repairs are not acceptance.
+
+*New audit evidence.* [Component Traceability Audit](component_traceability_audit.md) inventories all 75 pairs. 22 target frames named 订阅信息 (detail/form/history contexts), 42 title-weight differences, 40 screens with no identified non-system component instance reuse in the limited inventory. 11 screens have reduced non-hover interaction occurrence counts; 45 direct old-page destinations across 17 screens. Conditional details, visual parity and full behavior remain to be audited. Do not infer perfect mapping from total counts.
+
+*Rule that prevents recurrence.* [Screen Assembly Agent v0.2](screen_assembly_agent.md) now blocks assembly until source → Planning → target traceability, typography conflict, visibility/interaction parity and component coverage are reconciled and accepted. Do not add new components/screens or restyle globally while blocked; no new product behavior. The designer retains final decisions.
 
 ---
 
