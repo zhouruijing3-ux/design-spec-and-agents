@@ -1,6 +1,6 @@
 # DSM — Mid-fi Screen Assembly Agent
-**Version:** v0.9 (2026-12-28)  
-**Status:** Component pilot PASSED and designer approved; corrective Page 5 batch delivered for combined Mid-fi visual + interactive designer review. Metadata regression completed; interactive playback and final acceptance remain pending.
+**Version:** v0.10 (2026-12-28)  
+**Status:** Component pilot PASSED and designer approved; Page 5 cancellation-path runtime regression passed for the three built-in mock services. Broader interactive and visual acceptance remains pending. Do not infer complete prototype acceptance from this focused pass.
 
 ## Inputs and boundary
 Read latest `dsm_design_spec.md`, `dsm_visual_foundations.md`, `component_audit_agent.md`, the actual Page 2 source and Page 3 component library. Draft visual values are candidates, not approved global rules. Preserve the approved product scope (no AI-assisted subscription recommendations; user decides). Work in a separate review page; never overwrite source or remote library masters. No repeated approval for routine work inside an authorised batch.
@@ -151,3 +151,29 @@ After the designer approved the component pilot, full Page 5 interaction detail 
 - Corrected homepage header alignment and bottom scroll spacer appearance, history-entry spacing, library Add icon position, standalone destructive buttons, and all enabled main-tab hover targets. Preserved source-disabled background navigation on two overlay/background frames and the active Data tab's no-op click. The library + is a source-approved Add entry, not a new feature. Normalized 38 back symbols to a centered left chevron in a 44pt target; native forward disclosure glyphs preserved; removed 3 unapproved middle dots from provider cancellation titles.
 - Rendered and inspected key Home, Library, provider choice, cancellation/details and spending screens; structural checks traverse the entire mapped batch. Full in-Present click-through, exhaustive screenshot review of every frame, global typography approval and device-level accessibility/Dynamic Type validation have not been performed. No claim of production readiness. Designer reviews visual and interactive behavior together in Figma Present mode, using existing entry flows. Only return consolidated issues that remain; agent independently resolves routine defects, does focused regression, and requests a single final acceptance after the complete batch.
 - Handoff: [Page 5 Mid-fi](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=359-2240), starting frame `359:2242`, populated Home `359:2343`. 
+
+## Runtime cancellation regression — 2026-12-28 (v0.10)
+
+Designer identified two blockers: provider cancellation handoff was not recognizably a separate page, and returning Home after confirmed cancellation did not reflect the removed subscription.
+
+- Restore the source handoff, not just a label: existing provider mock frames `359:4175` (Tencent), `359:4215` (NetEase) and `359:4255` (Apple subscription management) now explicitly identify the separate simulated provider screen. Each has a return confirmation with the correct provider name, and positive confirmation changes state. No real provider account is accessed or cancelled.
+- Maintain source-of-truth state through replacement: restore visibility and text bindings for upcoming payment rows, current subscription counts, library cards, and history. Hide empty categories and supply the zero-upcoming-payment message. The confirmed cancellation moves the subscription into history and stops reminders. Only future obligations are removed; already-recorded spending remains in the monthly total and chart. Recalculate aggregates across all 11 Page 5 mutation paths using the existing numeric variables and formatting expressions; derive visibility from the actual active state.
+- **Runtime renderer exception:** the UpcomingCard instance's dynamic amount remained at ¥40 even after native characters binding and text-property alias binding were verified; the actual Figma Present test proved the variable itself updated only when displayed by a plain text node outside the outer instance. Two Page 5 Home states use locally detached runtime card shells `428:1110`, `430:135`; the approved Page 3 master remains unchanged, nested TransactionRow instances and their click interactions are maintained, and the original assembly instances remain hidden as rollback references during acceptance. The amount retains its SF Pro Bold specification (34pt, weight 700); the cloud Present viewer reported missing fonts and displayed dynamic values lighter than the design specification. Do not treat this exception as permission to detach unrelated components. Revisit native instance-binding support before production handoff.
+- For the empty Home with prior recorded expense, reuse the existing MetricCard instance with historical visibility rather than zeroing past transactions; the initial empty design remains separately visible when no history exists. No additional top-level screens or unrelated features were added.
+
+### Observed live Figma Present regression
+
+Starting from populated Home, actual click-through confirmed Tencent → provider simulation → return confirmation → cancelled status → Home and history; then NetEase through the same sequence and iCloud+ through the Apple management simulation. After final fixes, sequential confirmation in one session produced:
+
+| State | Current subscriptions | Upcoming payments | Upcoming amount | Recorded monthly spend |
+| --- | ---: | ---: | ---: | ---: |
+| Initial | 3 | 2 | ¥40.00 | ¥68.00 |
+| Tencent cancelled | 2 | 1 | ¥15.00 | ¥68.00 |
+| NetEase also cancelled | 1 | 0 | ¥0.00 | ¥68.00 |
+| iCloud+ also cancelled | 0 | 0 | ¥0.00 | ¥68.00 |
+
+Observed all three entries in history and empty active library; removed empty entertainment group after second cancellation. Clicked the surviving Home payment row to confirm navigation still worked. Only these built-in cancellation flows are runtime-verified: manual-entry Home, other user journeys, every visual screen, typography in a local-font environment, and negative/cancel-abort branches have not been exhaustively replayed.
+
+### New acceptance requirement: stateful end-to-end regression
+
+A metadata, binding, or screenshot audit alone does not pass. After any component or screen replacement, in Present mode exercise the original user scenario all the way to its outcome and revisit all affected surfaces. Test both confirmation and abort, repeated/multiple state changes, zero and nonzero count/amount, historical records, conditional visibility, back/forward navigation, and valid destinations. Observe displayed values and visibility rather than only action counts. Fix and repeat failures before consolidated designer acceptance; report remaining untested branches and any deviations from approved components. Preserve original source and the approved master. Do not ask the designer to debug routine state regressions or approve additional intermediate component gates.
