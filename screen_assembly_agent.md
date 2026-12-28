@@ -1,18 +1,18 @@
 # DSM — Mid-fi Screen Assembly Agent
-**Version:** v0.6 (2026-12-28)  
-**Status:** Component pilot regression PASS; batch screen assembly remains gated by consolidated pilot acceptance. Page 5 interaction parity NOT PASSED.
+**Version:** v0.7 (2026-12-28)  
+**Status:** Component pilot PASSED and designer approved; existing Page 5 corrective assembly authorized. Final Mid-fi visual + interactive acceptance pending.
 
 ## Inputs and boundary
 Read latest `dsm_design_spec.md`, `dsm_visual_foundations.md`, `component_audit_agent.md`, the actual Page 2 source and Page 3 component library. Draft visual values are candidates, not approved global rules. Preserve the approved product scope (no AI-assisted subscription recommendations; user decides). Work in a separate review page; never overwrite source or remote library masters. No repeated approval for routine work inside an authorised batch.
 
 ## Mandatory pre-assembly gate — Component Traceability Audit
-Do not continue assembly until [component_traceability_audit.md](component_traceability_audit.md) has been reconciled and the designer accepts the corrected planning and visual foundations.
+The designer accepted the corrected component pilot on 2026-12-28. Execute corrective assembly of existing Page 5 against [component_traceability_audit.md](component_traceability_audit.md); preserve unresolved global typography as candidate rules.
 1. Trace every source screen and functional region to its planned component, actual master/instance and target screen. Explicitly mark missing, redundant, unauthorized, incorrect replacement and lost/misrouted interactions.
 2. Review composition-level gaps, including SubscriptionDetailsGroup (read-only amount/status and static value rows); do not mistake a ListRow or SubscriptionIdentity for a complete information group. Verify grouping, variant/state boundaries, separator ownership, padding and text roles before build.
 3. Compare actual Page 3 planning and repository token approval. Page 3 22/28 Medium vs GitHub Bold is a pending conflict, not authorization to apply Bold. Preserve copy; designer requested removing the middle dot from provider cancellation title. Never add unapproved transitions, headings or decorative markers.
 4. Review hidden/visible state parity and actual interactions, including original conditional branches, variable binding and Page 2→Page 5 target mapping; do not assume a cloned interaction remains valid. Desktop hover is a feedback state, not a selected state or extra navigation. Verify actual rendered behavior.
-5. Batch repairs after designer decisions, then re-run traceability and visual/prototype regression; require consolidated human acceptance before resuming assembly.
-6. The latest designer instruction pauses Mid-fi assembly. Only audit and explicit corrective changes approved within the reconciliation are allowed; no new page/variant creation or automated global typography changes.
+5. Batch repairs, then re-run traceability and visual/prototype regression; present a single final consolidated Mid-fi acceptance, including interactive prototype.
+6. The designer has authorized Page 5 corrective assembly. No new page/variant creation or automated global typography changes. No intermediate human review of routine fixes.
 
 ## Execution
 1. Inventory every source screen and state, map source to target; group repeated states by workflow.
@@ -130,3 +130,7 @@ Native Inspector failed source-height rendering. Use source-compatible Sheet/She
 - Empty count 0 is a test fixture reconciling contradictory source empty label (3); four-row sample uses source Netflix ¥25/月 entry. Dynamic count/visibility bindings and chart live data are not proven by these fixtures. No blanket typography change. No mutation of Page 2 or Page 5.
 
 **Page parity inspection:** all 75 source/target frames mapped, 402×874. Interaction-context inventory: source 848; target 945 including 126 hover, leaving 819 non-hover. 45 direct destination occurrences still point to Low-fi across 17 target screens, and 11 target screens have lower non-hover counts. 537 target conditional interaction occurrences not independently executed. Inventory counts include hidden layers and do not prove behavior. Preserve original triggers, destinations mapped to Page 5, variable actions, conditions, overlays/dismissal, and all source states; verify exact behavior in next screen repair and regression. Existing approval gate remains; provide one consolidated designer review of component pilots, then repair core screens without repeated per-component approvals.
+
+
+## Human Approval — 2026-12-28
+Designer Bernie explicitly approved the component pilot as a whole after the 32-case regression. Component planning and pilot review gate is CLOSED / PASSED. Authorize repair of existing Page 5 Mid-fi screens against Page 2 and the approved Page 3 library; no new product scope, no redundant component-planning reviews. Next and only human review is the combined Mid-fi visual + interactive prototype acceptance. Agent first corrects routine defects, verifies all affected paths, conditions, state bindings and overlay/scroll/hover behavior, and reports any residual technical limits. Page 5 is not yet accepted. Do not interpret this as approval of unresolved global typography or a new product function.
