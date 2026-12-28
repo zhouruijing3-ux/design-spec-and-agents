@@ -1,6 +1,6 @@
 # DSM — Mid-fi Screen Assembly Agent
-**Version:** v0.5 (2026-12-26)  
-**Status:** BLOCKED — designer has paused screen assembly pending Component Traceability Audit.
+**Version:** v0.6 (2026-12-28)  
+**Status:** Component pilot regression PASS; batch screen assembly remains gated by consolidated pilot acceptance. Page 5 interaction parity NOT PASSED.
 
 ## Inputs and boundary
 Read latest `dsm_design_spec.md`, `dsm_visual_foundations.md`, `component_audit_agent.md`, the actual Page 2 source and Page 3 component library. Draft visual values are candidates, not approved global rules. Preserve the approved product scope (no AI-assisted subscription recommendations; user decides). Work in a separate review page; never overwrite source or remote library masters. No repeated approval for routine work inside an authorised batch.
@@ -118,3 +118,15 @@ Read [component_planning_revision.md](component_planning_revision.md) and its re
 Use Page 3 group 18 candidates: details `392:1371`, grouped surface `392:1388`, cumulative chart `392:1626`, compact current-subscription row `392:2710`, native search `392:1499`. Do not replace the source right-aligned amount with stacked payment-row layout. Native sheet shell `392:1504` / `392:2693` is a fit trial only, not verified final business overlay. Keep current gate until exact source parity, native accessories, visual mode and state regression are verified. Refer to revised planning and audit agent, not new ad hoc instructions. All source product states and original interactions remain authoritative; no new destinations, duplicate decorations, or copy invented.
 
 Native Inspector failed source-height rendering. Use source-compatible Sheet/Shell `394:1533` (248/268/336pt source heights) instead of the removed trial `392:2693`. Do not add business text or actions to the shell master; assemble original title, body and buttons as content above it, preserve original dimmer and overlay semantics. Verify visual and interaction parity before assembly sign-off.
+
+
+## 2026-12-28 — Component regression and screen parity gate
+
+**Component pilot visual/geometry regression: PASS (32 inspected cases). Page 5: NOT PASSED.** This supersedes the previous dark nested-swap failure; it is not designer approval or an end-to-end prototype acceptance.
+
+- [Four current-group width/mode tests](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=399-3882): 362 and 330pt, light/dark. New stable member of GroupedListCard family `399:3850` uses fixed semantic nested TransactionRow/Current slots, optional rows 1–4 and empty-state visibility, rather than cross-master swap. Existing approved Home master preserved. Old mixed swap pilot `392:1680` fourth row hidden; do not use that pilot for current-subscription assembly.
+- [24 case regression matrix](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=400-2576): both modes; current group empty/four rows at 330pt; details active/cancelled/provider (330pt); cumulative chart recorded/empty (298pt); long Adobe Creative Cloud + ¥129.99/month at 330pt, no wrap; Sheet/Shell 402×248/268/336; SearchField 330×44, without microphone. No unintended date or extra row in three-row rendering. Provider reminder hidden with its divider. Sheet geometry only; search and overlay behavior still need testing.
+- [Four native list localization tests](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=401-1918): Add and account, 330pt in both modes. Chinese glyphs were missing in native SF Pro labels; corrected localized row title font to Noto Sans SC Regular, unchanged size/weight, in generic master `392:1388`, account pilot `392:1628` and test instances. Keep source-specific icons and triggers on assembly. Both DSM and native variable collections must resolve the intended light/dark modes.
+- Empty count 0 is a test fixture reconciling contradictory source empty label (3); four-row sample uses source Netflix ¥25/月 entry. Dynamic count/visibility bindings and chart live data are not proven by these fixtures. No blanket typography change. No mutation of Page 2 or Page 5.
+
+**Page parity inspection:** all 75 source/target frames mapped, 402×874. Interaction-context inventory: source 848; target 945 including 126 hover, leaving 819 non-hover. 45 direct destination occurrences still point to Low-fi across 17 target screens, and 11 target screens have lower non-hover counts. 537 target conditional interaction occurrences not independently executed. Inventory counts include hidden layers and do not prove behavior. Preserve original triggers, destinations mapped to Page 5, variable actions, conditions, overlays/dismissal, and all source states; verify exact behavior in next screen repair and regression. Existing approval gate remains; provide one consolidated designer review of component pilots, then repair core screens without repeated per-component approvals.
