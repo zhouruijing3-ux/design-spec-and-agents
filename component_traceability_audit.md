@@ -1,6 +1,6 @@
 # DSM — Component Traceability Audit
-**Version:** v0.2 (2026-12-26)  
-**Status:** BLOCKED — Batch assembly paused by designer; audit findings require reconciliation and acceptance.  
+**Version:** v0.3 (2026-12-28)  
+**Status:** Component pilot visual regression PASS; Page 5 parity NOT PASSED. Batch assembly remains gated by pilot acceptance and reconciliation.  
 **Sources:** Page 2 Low-fi `232:2` → Page 3 Component Planning `239:2` (inventory `239:52`, relevant matrices `239:489`, `239:553`, `239:834`, foundations `239:1156`) → Page 5 Mid-fi `359:2240`. Visual foundations v0.3 draft; design spec v0.6. Do not treat Page 5 as authoritative.
 
 ## 1. Evidence and audit limits
@@ -149,3 +149,17 @@ Counts exclude hover from target action count. “Direct old dest” is a lower-
 
 ## 6. Planning reconciliation (pending approval)
 See [Component Planning Revision v0.1](component_planning_revision.md) for the full 75-screen planned role allocation, two composition candidates, typography proposal, source-copy exceptions and consolidated Human Approval. The Page 3 review specimens are draft only. Source and Mid-fi unchanged by this revision. Assembly remains BLOCKED; no approval inferred.
+
+
+## 2026-12-28 — Component regression and screen parity gate
+
+**Component pilot visual/geometry regression: PASS (32 inspected cases). Page 5: NOT PASSED.** This supersedes the previous dark nested-swap failure; it is not designer approval or an end-to-end prototype acceptance.
+
+- [Four current-group width/mode tests](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=399-3882): 362 and 330pt, light/dark. New stable member of GroupedListCard family `399:3850` uses fixed semantic nested TransactionRow/Current slots, optional rows 1–4 and empty-state visibility, rather than cross-master swap. Existing approved Home master preserved. Old mixed swap pilot `392:1680` fourth row hidden; do not use that pilot for current-subscription assembly.
+- [24 case regression matrix](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=400-2576): both modes; current group empty/four rows at 330pt; details active/cancelled/provider (330pt); cumulative chart recorded/empty (298pt); long Adobe Creative Cloud + ¥129.99/month at 330pt, no wrap; Sheet/Shell 402×248/268/336; SearchField 330×44, without microphone. No unintended date or extra row in three-row rendering. Provider reminder hidden with its divider. Sheet geometry only; search and overlay behavior still need testing.
+- [Four native list localization tests](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=401-1918): Add and account, 330pt in both modes. Chinese glyphs were missing in native SF Pro labels; corrected localized row title font to Noto Sans SC Regular, unchanged size/weight, in generic master `392:1388`, account pilot `392:1628` and test instances. Keep source-specific icons and triggers on assembly. Both DSM and native variable collections must resolve the intended light/dark modes.
+- Empty count 0 is a test fixture reconciling contradictory source empty label (3); four-row sample uses source Netflix ¥25/月 entry. Dynamic count/visibility bindings and chart live data are not proven by these fixtures. No blanket typography change. No mutation of Page 2 or Page 5.
+
+**Page parity inspection:** all 75 source/target frames mapped, 402×874. Interaction-context inventory: source 848; target 945 including 126 hover, leaving 819 non-hover. 45 direct destination occurrences still point to Low-fi across 17 target screens, and 11 target screens have lower non-hover counts. 537 target conditional interaction occurrences not independently executed. Inventory counts include hidden layers and do not prove behavior. Preserve original triggers, destinations mapped to Page 5, variable actions, conditions, overlays/dismissal, and all source states; verify exact behavior in next screen repair and regression. Existing approval gate remains; provide one consolidated designer review of component pilots, then repair core screens without repeated per-component approvals.
+
+Lower non-hover inventory (source → target): Library populated 10→9; email unconnected 7→1; second email provider 7→1; scan selected 5→3; scan unselected 5→3; initial form 9→8; completed form 9→8; manual subscription detail 8→5; Data 9→6; monthly report entry 7→5; no-new email result 5→3. These require exact semantic comparison, not blind recreation of counts.
