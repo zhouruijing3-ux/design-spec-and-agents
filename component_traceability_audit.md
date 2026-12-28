@@ -1,6 +1,6 @@
 # DSM — Component Traceability Audit
-**Version:** v0.3 (2026-12-28)  
-**Status:** Component pilot visual regression PASS; Page 5 parity NOT PASSED. Batch assembly remains gated by pilot acceptance and reconciliation.  
+**Version:** v0.4 (2026-12-28)  
+**Status:** Component pilot PASSED and designer approved; existing Page 5 corrective assembly authorized. Final Mid-fi visual + interactive acceptance pending.
 **Sources:** Page 2 Low-fi `232:2` → Page 3 Component Planning `239:2` (inventory `239:52`, relevant matrices `239:489`, `239:553`, `239:834`, foundations `239:1156`) → Page 5 Mid-fi `359:2240`. Visual foundations v0.3 draft; design spec v0.6. Do not treat Page 5 as authoritative.
 
 ## 1. Evidence and audit limits
@@ -163,3 +163,7 @@ See [Component Planning Revision v0.1](component_planning_revision.md) for the f
 **Page parity inspection:** all 75 source/target frames mapped, 402×874. Interaction-context inventory: source 848; target 945 including 126 hover, leaving 819 non-hover. 45 direct destination occurrences still point to Low-fi across 17 target screens, and 11 target screens have lower non-hover counts. 537 target conditional interaction occurrences not independently executed. Inventory counts include hidden layers and do not prove behavior. Preserve original triggers, destinations mapped to Page 5, variable actions, conditions, overlays/dismissal, and all source states; verify exact behavior in next screen repair and regression. Existing approval gate remains; provide one consolidated designer review of component pilots, then repair core screens without repeated per-component approvals.
 
 Lower non-hover inventory (source → target): Library populated 10→9; email unconnected 7→1; second email provider 7→1; scan selected 5→3; scan unselected 5→3; initial form 9→8; completed form 9→8; manual subscription detail 8→5; Data 9→6; monthly report entry 7→5; no-new email result 5→3. These require exact semantic comparison, not blind recreation of counts.
+
+
+## Human Approval — 2026-12-28
+Designer Bernie explicitly approved the component pilot as a whole after the 32-case regression. Component planning and pilot review gate is CLOSED / PASSED. Authorize repair of existing Page 5 Mid-fi screens against Page 2 and the approved Page 3 library; no new product scope, no redundant component-planning reviews. Next and only human review is the combined Mid-fi visual + interactive prototype acceptance. Agent first corrects routine defects, verifies all affected paths, conditions, state bindings and overlay/scroll/hover behavior, and reports any residual technical limits. Page 5 is not yet accepted. Do not interpret this as approval of unresolved global typography or a new product function.
