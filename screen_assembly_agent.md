@@ -1,5 +1,5 @@
 # DSM — Mid-fi Screen Assembly Agent
-**Version:** v0.7 (2026-12-28)  
+**Version:** v0.8 (2026-12-28)  
 **Status:** Component pilot PASSED and designer approved; existing Page 5 corrective assembly authorized. Final Mid-fi visual + interactive acceptance pending.
 
 ## Inputs and boundary
@@ -134,3 +134,9 @@ Native Inspector failed source-height rendering. Use source-compatible Sheet/She
 
 ## Human Approval — 2026-12-28
 Designer Bernie explicitly approved the component pilot as a whole after the 32-case regression. Component planning and pilot review gate is CLOSED / PASSED. Authorize repair of existing Page 5 Mid-fi screens against Page 2 and the approved Page 3 library; no new product scope, no redundant component-planning reviews. Next and only human review is the combined Mid-fi visual + interactive prototype acceptance. Agent first corrects routine defects, verifies all affected paths, conditions, state bindings and overlay/scroll/hover behavior, and reports any residual technical limits. Page 5 is not yet accepted. Do not interpret this as approval of unresolved global typography or a new product function.
+
+
+## Corrective assembly — prototype checkpoint, 2026-12-28
+After the designer approved the component pilot, full Page 5 interaction detail found 45 direct and 853 nested conditional Low-fi destination occurrences across 44 screens (945 interaction occurrences). Remapped 44 direct occurrences and 12 conditional destinations; full detail readback confirms 1 direct and 841 conditional occurrences remain across 27 screens, 945 total interaction occurrences unchanged and no unsupported actions in the detail readback. Two 44×44 back control wrappers repaired with complete original six-branch action lists, source destinations mapped to Page 5, original visible text nodes preserved: `359:2755`→`404:1503` and `359:2819`→`404:1506`. Old interaction IDs replaced only for these two controls due to interface limitation. Page 2/3 unchanged. Direct remaining `359:3414`, interaction `261:913`, appears supported in detail but reports unsupported in the edit API; do not overwrite blindly.
+
+**Safety rule:** editing a single conditional action or creating/removing an interaction alongside existing legacy conditionals can cause the edit API to expose other actions as unsupported. Do not perform a blind batch rewrite. Read and preserve full original ordered action/condition lists; test safe replacement and read back every branch before proceeding. Metadata verification is not live click-through. No final visual assembly, 11 screen action-count deficits, or end-to-end playback acceptance claimed. Final human review must be combined visual + interactive, without another component gate.
