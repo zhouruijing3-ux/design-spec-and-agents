@@ -1,6 +1,6 @@
 # DSM — Component Planning Revision
-**Version:** v0.4 (2026-12-28)
-**Status:** Component pilot visual regression PASS (32 cases); Page 5 interaction parity NOT PASSED. Designer pilot acceptance and screen repair remain pending.
+**Version:** v0.5 (2026-12-28)
+**Status:** Component pilot PASSED and designer approved; existing Page 5 corrective assembly authorized. Final Mid-fi visual + interactive acceptance pending.
 **Evidence:** [Component Traceability Audit](component_traceability_audit.md), original Figma Page 2 `232:2`, Page 3 `239:2`, candidate Mid-fi Page 5 `359:2240`.
 **Review specimens:** [Page 3 · 17 Component Planning Revision](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=388-1354). These are editable planning previews, not production masters, screens or prototype connections. Existing approved Home instances remain intact.
 
@@ -189,3 +189,7 @@ Dark-mode screenshot regression: nested GroupedListCard instance swap displayed 
 - Empty count 0 is a test fixture reconciling contradictory source empty label (3); four-row sample uses source Netflix ¥25/月 entry. Dynamic count/visibility bindings and chart live data are not proven by these fixtures. No blanket typography change. No mutation of Page 2 or Page 5.
 
 **Page parity inspection:** all 75 source/target frames mapped, 402×874. Interaction-context inventory: source 848; target 945 including 126 hover, leaving 819 non-hover. 45 direct destination occurrences still point to Low-fi across 17 target screens, and 11 target screens have lower non-hover counts. 537 target conditional interaction occurrences not independently executed. Inventory counts include hidden layers and do not prove behavior. Preserve original triggers, destinations mapped to Page 5, variable actions, conditions, overlays/dismissal, and all source states; verify exact behavior in next screen repair and regression. Existing approval gate remains; provide one consolidated designer review of component pilots, then repair core screens without repeated per-component approvals.
+
+
+## Human Approval — 2026-12-28
+Designer Bernie explicitly approved the component pilot as a whole after the 32-case regression. Component planning and pilot review gate is CLOSED / PASSED. Authorize repair of existing Page 5 Mid-fi screens against Page 2 and the approved Page 3 library; no new product scope, no redundant component-planning reviews. Next and only human review is the combined Mid-fi visual + interactive prototype acceptance. Agent first corrects routine defects, verifies all affected paths, conditions, state bindings and overlay/scroll/hover behavior, and reports any residual technical limits. Page 5 is not yet accepted. Do not interpret this as approval of unresolved global typography or a new product function.
