@@ -1,7 +1,7 @@
 # DSM — Digital Subscription Management
 
-**Version.** v0.7 (2026-12-26)
-**Status.** Draft — Mid-fi assembly blocked pending Component Traceability Audit
+**Version.** v0.8 (2026-12-29)
+**Status.** Active for bounded Coding slice — component pilot approved; targeted Figma cancellation regression passed; full Mid-fi acceptance and global visual tokens not yet approved.
 **Owner.** Bernie Zhou
 
 ---
@@ -178,9 +178,31 @@ The designer accepted Page 3 sections [11 · Home Batch component masters](https
 
 ---
 
-## 7. Pre-build Decision Queue
+## 7. Pre-build Decision Queue and Coding Handoff
 
-Pending concept validation.
+### Current state and scope
+
+- Component planning and 32-case pilot regression: accepted by Bernie on 2026-12-28. The component gate is closed; no whole-inventory re-review.
+- Page 5 Mid-fi: 75 mapped frames, 963 interaction objects structurally checked; three built-in provider cancellation paths were subsequently exercised in Figma Present with state changes. See [runtime evidence](screen_assembly_agent.md#runtime-cancellation-regression--2026-12-28-v010). This is a focused pass, not approval of every screen or branch.
+- Bernie stated Mid-fi was nearly finished on 2026-12-28 and chose to proceed with Coding using the existing design, not generate a new product. The first Coding slice is **subscription list → detail → manage renewal → simulated provider handoff → return/confirm → Home/Library/history**. Implement existing intent, not a new PRD or a new Figma library. Use mocked data and a recognizably simulated provider page; no real payment, login, email access or provider cancellation.
+- Open visual decisions: global page-title/navigation weight, overflow policy at narrow widths/large accessibility text, final tokens, full Light/Dark, localization and real-device verification. Preserve visible approved reference roles without imposing draft tokens globally. Do not copy the Figma renderer workaround (two detached Home shells) into code; derive both Home and Library from shared state. The historical test fixture used ¥ values; the designer noted the English mockup currency symbol needs correction. Preserve numerical fixture values and label the currency consistently; do not assume a specific real currency or conversion rate without a decision.
+- Manual-add cancellation, negative/abort paths, all other user journeys, complete visual acceptance, and formal concept validation are outstanding. Negative/abort path of the first Coding slice is required for this slice; other branches do not block its implementation. This is not production readiness or evidence of a completed real user study.
+
+### First Coding slice — executable acceptance criteria
+
+Use deterministic sample data. Existing active subscriptions: 3, upcoming payments: 2 totaling 40.00, recorded monthly spending: 68.00 (historical Figma test fixture; amounts are not actual money). Start every independent test from a known state and verify every affected surface after each action.
+
+| ID | Action | Expected result (pass only if observed in the running app) |
+|---|---|---|
+| C01 | From the subscription list, open Tencent detail, select manage/cancel renewal and then follow the provider link. | Correct service and details, a distinct simulated provider destination; no false claim of real cancellation. Back-navigation returns to the intended source without losing state. |
+| C02 | Return from provider/confirmation without confirming cancellation. | Active count 3; upcoming count 2 and total 40.00; recorded 68.00 unchanged; no new history entry; reminders remain scheduled. |
+| C03 | Repeat C01, positively confirm cancellation of Tencent, return to Home and Library, check history. | Active count 2; upcoming count 1, amount 15.00; Tencent removed from active/upcoming, reminder stopped, in history once; recorded 68.00 unchanged. |
+| C04 | Cancel NetEase, then iCloud+ using their corresponding simulated provider flows. | After NetEase: active 1/upcoming 0/amount 0.00; after iCloud+: active 0/upcoming 0/amount 0.00. Empty active groups hidden; appropriate empty message; all three distinct history entries; recorded 68.00 unchanged. |
+| C05 | Replay the slice from the initial fixture; inspect populated/empty states, back/forward, titles, aligned financial values, long names at reference width and available Light/Dark variants. | Existing reference layout and semantic controls preserved; no clipped or missing labels, extra wrapper or misleading chevrons. No duplicate cancellation/history entry if an already-cancelled action is encountered; do not silently change typography, hide content, or invent unsupported real-world behavior. Report unresolved responsive/accessibility checks separately. |
+
+**Implementation approach:** use a single subscription/transaction model and derived active counts, upcoming amounts, history, and recorded spending rather than hard-coded independent screens. Use existing component roles and reference links. Run actual user-path tests (observed rendered state, not just static links), automate repeatable state assertions where possible, and include the test entry point, expected/actual result and evidence in one review report. Coding implementation and tests have not yet been run as of this handoff.
+
+Routine defects are repaired and re-tested within the authorised slice. Only a new product/visual decision or out-of-scope work goes into the designer decision queue; one consolidated human acceptance at the end. See the [execution contract](README.md#agent-execution-contract-dsm).
 
 ---
 
@@ -188,15 +210,30 @@ Pending concept validation.
 
 | Artifact | Status |
 |---|---|
-| dsm_design_spec.md | Draft v0.5 |
-| [dsm_visual_foundations.md](dsm_visual_foundations.md) | Draft v0.3; home appearance decision recorded |
-| [component_audit_agent.md](component_audit_agent.md) | Updated v0.6; mandatory populated-instance visual and geometry preflight |
-| Component audit report | Home batch accepted; [Remaining masters](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=350-335), [appearance review](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=350-369), [native asset candidates](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=351-411); pending final acceptance |
-| Regression check report | [Home batch review](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=341-169); [remaining component layout evidence](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=351-1081); unresolved tests below |
+| [dsm_design_spec.md](dsm_design_spec.md) | Current stage and authoritative decisions (this file, §7). |
+| [dsm_visual_foundations.md](dsm_visual_foundations.md) | Approved native-first direction/accepted role-specific decisions; global tokens remain candidate. |
+| [component_audit_agent.md](component_audit_agent.md) | Reusable procedure only for new/changed components; accepted batch not reopened. |
+| [component_planning_revision.md](component_planning_revision.md) | Component inventory and approval, reference only. |
+| [component_traceability_audit.md](component_traceability_audit.md) | Historical traceability evidence; see latest runtime report for current stage. |
+| [screen_assembly_agent.md](screen_assembly_agent.md) | Figma screen mapping and runtime evidence. |
+| [Component regression board](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=400-2576) | 32-case pilot result and designer batch approval recorded in planning/assembly artifacts. |
+| [Page 5 Mid-fi](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=359-2240) / [Present from populated Home](https://www.figma.com/proto/YcVzE9P7os6EhJSCguSnkG/?node-id=359-2343&starting-point-node-id=359%3A2343) | Targeted mock provider regression passed; remaining branches and visual verification pending (see §7). |
 
 ---
 
 ## 9. Corrections Log
+
+Historical checkpoints below are evidence of the stage then, not current approval gates. The current stage is in §7.
+
+**2026-12-29 — Stale status, conflicting approval rules, and false runtime pass**
+
+*What went wrong.* The design spec still blocked assembly after the designer approved the component regression. Separate files mixed draft tokens, old checkpoints and current rules. Structural interaction counts did not detect missing recognizable provider handoff or Home amounts that stayed unchanged after cancellation.
+
+*What was changed.* One project reading order and execution contract now live in [README](README.md#dsm-project--start-here-2026-12-29), the current approval and first Coding slice live in §7, and historical evidence remains in the existing artifacts. Draft global tokens are still draft. The Figma focused runtime pass is separately recorded; Coding tests are not yet run.
+
+*Rule and pass/fail criterion.* Read the current source-of-truth before acting; no repeated scope approval inside an authorized batch. Prove the scenario in the actual running entry point, including confirmation, abort, shared-state updates and historical spending. All C01–C05 must pass for the bounded Coding slice; untested is not passed. Update the single current source and link evidence instead of creating a duplicate rules file.
+
+---
 
 **2026-12-25 — Outdated feature introduced**
 
@@ -333,7 +370,7 @@ the Screen Assembly Agent.
 
 ---
 
-## How to use this template
+## Original discovery workflow (reuse for a new problem, not the current Coding gate)
 
 1. **Start with Sections 1 through 4.** Vision, audience, principles, scope. Before formal component building or audit, also read the latest [DSM Visual Foundations](dsm_visual_foundations.md) and distinguish proposed values from approved requirements.
 2. **Run the competitive research agent.** It populates Section 5 with distilled hypotheses.

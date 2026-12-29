@@ -1,6 +1,6 @@
 # DSM — Component Planning Revision
-**Version:** v0.5 (2026-12-28)
-**Status:** Component pilot PASSED and designer approved; existing Page 5 corrective assembly authorized. Final Mid-fi visual + interactive acceptance pending.
+**Version:** v0.6 (2026-12-29; archival status only)
+**Status:** Component pilot PASSED and designer approved; this is historical planning/audit evidence, not an active gate. See [current Design Spec §7](dsm_design_spec.md#7-pre-build-decision-queue-and-coding-handoff) and [latest runtime evidence](screen_assembly_agent.md#runtime-cancellation-regression--2026-12-28-v010). Earlier blocking/pending checkpoints below are retained for traceability.
 **Evidence:** [Component Traceability Audit](component_traceability_audit.md), original Figma Page 2 `232:2`, Page 3 `239:2`, candidate Mid-fi Page 5 `359:2240`.
 **Review specimens:** [Page 3 · 17 Component Planning Revision](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=388-1354). These are editable planning previews, not production masters, screens or prototype connections. Existing approved Home instances remain intact.
 

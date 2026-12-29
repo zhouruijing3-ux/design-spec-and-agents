@@ -4,6 +4,32 @@ A starter kit for building agentic AI workflows in product design. Developed as 
 
 ---
 
+## DSM project — start here (2026-12-29)
+
+This repository contains the original IxDF starter kit and the current Digital Subscription Management (DSM) project. For DSM, start with the project files below, not the generic starter workflow. No new agent or Markdown file is required for an ordinary iteration.
+
+| Read in order | Role |
+|---|---|
+| [DSM Design Spec](dsm_design_spec.md) | Authoritative product scope, approved decisions, current stage, Coding slice, acceptance tests and Corrections Log. |
+| [Visual Foundations](dsm_visual_foundations.md) | Native-first design guidance; distinguish approved component-specific rules from draft global tokens. |
+| [Component Planning Revision](component_planning_revision.md) | Approved component inventory and source-to-component mappings; historical planning evidence. Read relevant rows, not a new planning assignment. |
+| [Screen Assembly Agent](screen_assembly_agent.md) | Page mapping, Figma runtime evidence and historical implementation exceptions. Read relevant flows. |
+| [Component Audit Agent](component_audit_agent.md) / [Traceability Audit](component_traceability_audit.md) | Reusable audit method / historical findings. Invoke only for a new or changed component, not the accepted batch. |
+
+### Agent execution contract (DSM)
+
+1. Read the Design Spec, then only the supporting sections relevant to the requested slice. Check the current commit and acceptance status. A dated historical checkpoint is not the current gate. Latest explicit designer decision wins; the Design Spec records the current decisions. Unresolved token proposals, sample values, measurements and audit findings are not new approved requirements.
+2. Identify scope, reference screens, expected outcome and affected components/states. Reuse accepted roles and assets. A component must answer a real source or product need; do not create unnecessary duplicates, variants, pages or functions. Preserve original Figma sources and accepted masters.
+3. Within an authorised batch, complete independent tasks, repair routine implementation defects and run regression without stopping for intermediate approval. Ask only for material design/scope decisions or actions outside the authorisation; isolate unclear branches and keep other in-scope work moving. Do not interpret this as permission to invent product behavior or overwrite unrelated work.
+4. Check real rendered UI, user actions and data/state outcomes, including negative paths and affected surfaces. A connected arrow, screenshot, populated property, or a count of interaction objects is not proof that a scenario works. Do not claim success without evidence; report passed, failed and untested separately.
+5. Deliver one consolidated acceptance report after independent fixes and re-tests. Record a reusable prevention rule with its pass/fail criterion in the existing Design Spec Corrections Log only when a new failure exposes a new rule. Keep evidence in its relevant artifact and link it instead of copying it into multiple files.
+
+**Current entry:** [Design Spec §7](dsm_design_spec.md#7-pre-build-decision-queue-and-coding-handoff) is the sole current-stage checkpoint and identifies the next bounded task. Do not repeat the entire earlier workflow.
+
+For a new product, the original starter kit below remains available. Its research agents are reusable on demand; they are not prerequisites to rerun for every DSM implementation change.
+
+---
+
 ## What this is
 
 Most designers use AI by prompting. This kit teaches you to design workflows.
@@ -23,7 +49,7 @@ Write Sections 1–4 first — vision, audience, principles, scope. These are th
 
 **The corrections log (Section 9) is the most important section.** It is the mechanism that makes the system improve over time. Every time an agent gets something wrong, you log the fix. Every future session reads that log and does not repeat the mistake.
 
-### `competitive_research_agent.md`
+### `competitive_analysis_agent.md`
 A first-pass competitive analysis agent. It reads your design spec, derives analysis dimensions from your design principles, proposes a competitive set for your approval, then produces hypotheses — not conclusions — grounded in what is observable.
 
 Every output is labeled as a hypothesis with a validation method. The agent refuses to produce feature matrices or confidence-dressed-as-fact analysis.

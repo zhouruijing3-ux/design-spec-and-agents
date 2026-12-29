@@ -1,7 +1,7 @@
 # DSM — Visual Foundations
 
-**Version:** v0.3
-**Status:** Draft — Pending Human Approval
+**Version:** v0.4 (2026-12-29; status and precedence only)
+**Status:** Native-first direction and accepted role-specific decisions retained; global token values remain draft, pending explicit approval. Read [current status and precedence](dsm_design_spec.md#7-pre-build-decision-queue-and-coding-handoff).
 **Platform:** iOS
 **Owner:** Bernie Zhou
 **Approach:** iOS Native-first
@@ -72,6 +72,8 @@ Default Dynamic Type category: Large.
 | Caption 2 | 11 | 13 | Regular |
 
 ### DSM Semantic Typography
+
+Candidate scale, not global approval. Page 3 planning uses 22/28 Medium for page titles and 17/22 Medium for detail/form navigation; the Bold/Semibold proposals below conflict and remain unresolved. Preserve approved reference-specific styles; do not enforce a blanket change. The [planning reconciliation](component_planning_revision.md#2-b--typography-reconciliation-proposal-approval-required) preserves the proposal and evidence.
 
 | Token | Size | Line Height | Weight |
 |---|---|---|---|
@@ -417,7 +419,7 @@ Before creating or modifying components:
 6. Check component structure and dependencies.
 7. Perform layout robustness tests.
 8. Report unresolved requirements.
-9. Request human approval before modifying designs.
+9. Follow the [single-batch execution contract](README.md#agent-execution-contract-dsm). Request approval for material new decisions or work outside authorised scope, not each routine implementation fix. The accepted component batch stays closed.
 10. Perform regression checks after approved changes.
 11. Propose updates to the Corrections Log.
 

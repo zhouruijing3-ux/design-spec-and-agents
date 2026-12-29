@@ -1,11 +1,13 @@
 # DSM — Mid-fi Screen Assembly Agent
-**Version:** v0.10 (2026-12-28)  
+**Version:** v0.11 (2026-12-29; handoff clarification only)  
 **Status:** Component pilot PASSED and designer approved; Page 5 cancellation-path runtime regression passed for the three built-in mock services. Broader interactive and visual acceptance remains pending. Do not infer complete prototype acceptance from this focused pass.
 
 ## Inputs and boundary
+For the current Coding handoff and required runtime assertions use [Design Spec §7](dsm_design_spec.md#7-pre-build-decision-queue-and-coding-handoff). The dated Figma checkpoints below are evidence, not new prerequisites to rerun.
+
 Read latest `dsm_design_spec.md`, `dsm_visual_foundations.md`, `component_audit_agent.md`, the actual Page 2 source and Page 3 component library. Draft visual values are candidates, not approved global rules. Preserve the approved product scope (no AI-assisted subscription recommendations; user decides). Work in a separate review page; never overwrite source or remote library masters. No repeated approval for routine work inside an authorised batch.
 
-## Mandatory pre-assembly gate — Component Traceability Audit
+## Source-to-assembly traceability procedure (accepted component gate stays closed)
 The designer accepted the corrected component pilot on 2026-12-28. Execute corrective assembly of existing Page 5 against [component_traceability_audit.md](component_traceability_audit.md); preserve unresolved global typography as candidate rules.
 1. Trace every source screen and functional region to its planned component, actual master/instance and target screen. Explicitly mark missing, redundant, unauthorized, incorrect replacement and lost/misrouted interactions.
 2. Review composition-level gaps, including SubscriptionDetailsGroup (read-only amount/status and static value rows); do not mistake a ListRow or SubscriptionIdentity for a complete information group. Verify grouping, variant/state boundaries, separator ownership, padding and text roles before build.
@@ -111,7 +113,7 @@ The designer accepted the corrected component pilot on 2026-12-28. Execute corre
 
 
 ## Planning revision prerequisite
-Read [component_planning_revision.md](component_planning_revision.md) and its recorded Human Approval first. Draft specimens are not masters. Do not proceed with batch repairs until the accepted planning rules are implemented in revised master pilots, source parity and regression are verified, and the designer accepts the pilot. No speculative components, decorative copy, or extra navigation. Present consolidated exceptions instead of asking designer to audit every screen.
+Read [component_planning_revision.md](component_planning_revision.md) and its recorded Human Approval first. Draft specimens are not masters. For a new component scope, verify planning, master pilots and source parity before acceptance; the DSM pilot already passed and was approved on 2026-12-28. Do not re-open that gate for existing Mid-fi or Coding. No speculative components, decorative copy, or extra navigation. Present consolidated exceptions instead of asking designer to audit every screen.
 
 
 ## Actual master lookup (2026-12-26)
@@ -120,7 +122,7 @@ Use Page 3 group 18 candidates: details `392:1371`, grouped surface `392:1388`, 
 Native Inspector failed source-height rendering. Use source-compatible Sheet/Shell `394:1533` (248/268/336pt source heights) instead of the removed trial `392:2693`. Do not add business text or actions to the shell master; assemble original title, body and buttons as content above it, preserve original dimmer and overlay semantics. Verify visual and interaction parity before assembly sign-off.
 
 
-## 2026-12-28 — Component regression and screen parity gate
+## 2026-12-28 — Component regression and screen parity gate (historical checkpoint; see later approval/runtime evidence)
 
 **Component pilot visual/geometry regression: PASS (32 inspected cases). Page 5: NOT PASSED.** This supersedes the previous dark nested-swap failure; it is not designer approval or an end-to-end prototype acceptance.
 

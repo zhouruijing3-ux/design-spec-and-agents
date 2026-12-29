@@ -1,6 +1,6 @@
 # DSM — Component Traceability Audit
-**Version:** v0.4 (2026-12-28)  
-**Status:** Component pilot PASSED and designer approved; existing Page 5 corrective assembly authorized. Final Mid-fi visual + interactive acceptance pending.
+**Version:** v0.5 (2026-12-29; archival status only)  
+**Status:** Component pilot PASSED and designer approved; this is historical planning/audit evidence, not an active gate. See [current Design Spec §7](dsm_design_spec.md#7-pre-build-decision-queue-and-coding-handoff) and [latest runtime evidence](screen_assembly_agent.md#runtime-cancellation-regression--2026-12-28-v010). Earlier blocking/pending checkpoints below are retained for traceability.
 **Sources:** Page 2 Low-fi `232:2` → Page 3 Component Planning `239:2` (inventory `239:52`, relevant matrices `239:489`, `239:553`, `239:834`, foundations `239:1156`) → Page 5 Mid-fi `359:2240`. Visual foundations v0.3 draft; design spec v0.6. Do not treat Page 5 as authoritative.
 
 ## 1. Evidence and audit limits
@@ -18,7 +18,7 @@
 | CTA-07 | First assembly created white wrapper around Cancel; header offset +16, painted spacer, plus clipped, history gap. Subsequent targeted repair corrected those candidate structures, added hover (63 tab hit targets, 126 mouse events) and restored main navigation metadata. Hover default reset false. | Regression / prior repair pending acceptance | Validate screenshot and behavior at reference, scrolled, all states; no extra card surface on destructive button; no visual spacer. Never confuse no-overflow audit with quality. |
 | CTA-08 | Empty Home original contradictory 2 payments/¥40/3 items vs empty; prior repair changed its Mid-fi-only preview to 0/¥0/0. Count binding removed only on empty target; source kept. Notification copy changed (订阅/现在 → 9:41 AM). | Content/variable divergence requiring review | Designer confirms copy/data and whether empty-only count should be static or variable. Preserve low-fi source and shared variable logic; validate notification source parity. |
 
-## 3. Mandatory gate before resuming
+## 3. Mandatory gate before resuming (historical, satisfied for accepted component pilot)
 1. Complete role coverage: each source element maps to a planned family, approved native asset, or documented justified exception. Any composition gap must be planned before new masters are created.
 2. Reconcile planning vs GitHub tokens (especially font weight, title copy, 362 width/20 margin, 24 section gap).
 3. Audit exact interactions and visibility state per matching source screen. Record desired scope; distinguish click from desktop hover, selected state, native iOS touch treatment. No unintended Page 2 jumps, no new page transitions without designer direction.

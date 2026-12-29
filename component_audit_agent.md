@@ -1,7 +1,9 @@
 
 # Component Audit Agent
 
-**Version:** v0.7 (2026-12-26)
+**Version:** v0.8 (2026-12-29; current-use clarification)
+
+**Current use (2026-12-29):** reusable method for new or changed component scopes only. The DSM component pilot is approved and closed. Do not execute this historical batch again; follow [current stage](dsm_design_spec.md#7-pre-build-decision-queue-and-coding-handoff) and the [execution contract](README.md#agent-execution-contract-dsm).
 
 Use this agent after the project design specification and visual
 foundations exist. Evaluate Figma components against approved rules
@@ -83,7 +85,7 @@ For an explicitly authorised component batch:
   IDs and locations, reused assets, regression evidence, unresolved
   decisions, and verification limits. Request final acceptance once.
 
-Current DSM scope (designer authorised 2026-12-26): all remaining
+Historical DSM scope (designer authorised 2026-12-26; accepted 2026-12-28 and now closed): all remaining
 components in the Page 3 inventory and native asset mappings. Home
 components 11/12 (SectionHeader, TransactionRow, UpcomingCard,
 MetricCard) are accepted and must be reused, not rebuilt. Keep
