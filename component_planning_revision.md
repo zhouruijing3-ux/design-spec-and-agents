@@ -1,6 +1,6 @@
 # DSM — Component Planning Revision
-**Version:** v0.6 (2026-12-29; archival status only)
-**Status:** Component pilot PASSED and designer approved; this is historical planning/audit evidence, not an active gate. See [current Design Spec §7](dsm_design_spec.md#7-pre-build-decision-queue-and-coding-handoff) and [latest runtime evidence](screen_assembly_agent.md#runtime-cancellation-regression--2026-12-28-v010). Earlier blocking/pending checkpoints below are retained for traceability.
+**Version:** v0.7 (2026-12-29; archived audit scope added)
+**Status:** Component pilot PASSED and designer approved; this is historical planning/audit evidence, not an active gate. See [current Design Spec §7](dsm_design_spec.md#7-pre-build-decision-queue-and-coding-handoff) and [latest runtime evidence](component_traceability_audit.md#runtime-cancellation-regression--2026-12-28-v010). Earlier blocking/pending checkpoints below are retained for traceability.
 **Evidence:** [Component Traceability Audit](component_traceability_audit.md), original Figma Page 2 `232:2`, Page 3 `239:2`, candidate Mid-fi Page 5 `359:2240`.
 **Review specimens:** [Page 3 · 17 Component Planning Revision](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=388-1354). These are editable planning previews, not production masters, screens or prototype connections. Existing approved Home instances remain intact.
 
@@ -193,3 +193,18 @@ Dark-mode screenshot regression: nested GroupedListCard instance swap displayed 
 
 ## Human Approval — 2026-12-28
 Designer Bernie explicitly approved the component pilot as a whole after the 32-case regression. Component planning and pilot review gate is CLOSED / PASSED. Authorize repair of existing Page 5 Mid-fi screens against Page 2 and the approved Page 3 library; no new product scope, no redundant component-planning reviews. Next and only human review is the combined Mid-fi visual + interactive prototype acceptance. Agent first corrects routine defects, verifies all affected paths, conditions, state bindings and overlay/scroll/hover behavior, and reports any residual technical limits. Page 5 is not yet accepted. Do not interpret this as approval of unresolved global typography or a new product function.
+
+
+---
+
+## Archived DSM component audit scope
+
+Moved out of the reusable Component Audit Agent on 2026-12-29. This is historical DSM scope, not transferable authorization.
+
+Historical DSM scope (designer authorised 2026-12-26; accepted 2026-12-28 and now closed): all remaining
+components in the Page 3 inventory and native asset mappings. Home
+components 11/12 (SectionHeader, TransactionRow, UpcomingCard,
+MetricCard) are accepted and must be reused, not rebuilt. Keep
+Page 2 and the original pilot untouched. Reuse the accepted iOS
+semantic color modes and applicable text/spacing tokens.
+

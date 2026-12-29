@@ -3,6 +3,8 @@
 **Version.** v0.1 ([YYYY-MM-DD])
 **Status.** [Draft / Active / Locked for build]
 **Owner.** [Your name]
+**Current stage.** [Discovery / Low-fi / Component planning / Mid-fi / Coding / Validation]
+**Current authorized slice.** [Scope, exclusions, decision-maker and acceptance status; do not copy approvals from another project.]
 
 ---
 
@@ -105,6 +107,14 @@
 
 [To be added when the concept validation agent runs.]
 
+For the current implementation stage, record the smallest useful next slice instead of requiring all historical gates to be repeated. Include source reference, approved scope, relevant components, data fixtures, excluded behaviors, and remaining decisions.
+
+| Acceptance ID | Starting state / input | User action | Expected visible and data outcome | Actual evidence / status |
+|---|---|---|---|---|
+| AC-01 | [Fixture] | [Action] | [Expected result, affected surfaces and unchanged data] | Not run |
+
+Include applicable success, abort, empty/error, repeated-operation, visual, accessibility and responsive cases. Record actual observed outcomes and mark untested paths. Approval of a component does not imply approval of the whole flow or of Coding.
+
 ---
 
 ## 8. Artifacts
@@ -118,12 +128,20 @@
 | user_modeling.md | To be produced | — |
 | v1_research_plan.md | To be produced | — |
 | concept_validation.md | To be produced | — |
+| [Source design / validated flows] | [Draft / Accepted] | — |
+| [Visual foundations / tokens] | [Draft / Accepted] | — |
+| [Component inventory and master mapping] | [Draft / Accepted] | — |
+| [Target prototype / code / runtime evidence] | [Pending / Tested / Accepted] | — |
+
+### Visual foundations and component contract
+
+For this project, record the approved platform, reference widths, semantic typography, color/modes, spacing, layout, iconography, accessibility, content overflow and states. Mark every unresolved value as a candidate. Link the actual design/library and its version. Record only components justified by this project's actual source screens and roles, with master/property/variant bindings and pass/fail checks. Use existing linked artifacts for larger inventories or evidence; don't create separate files solely to duplicate these sections.
 
 ---
 
 ## 9. Corrections Log
 
-*Backward-looking entries. What went wrong during a workflow run, what was changed and the rule that prevents recurrence. Rules from this section can graduate to Section 3 (Design Principles) when they generalize across multiple projects.*
+*Backward-looking entries. What went wrong during a workflow run, what was changed and the rule that prevents recurrence. A project-specific choice stays in the project spec; a repeatable workflow lesson can be promoted to the reusable rule owner in AGENTS.md.*
 
 **[YYYY-MM-DD] — [Correction title].**
 
@@ -131,7 +149,11 @@
 
 *What was changed.* [The fix. Updated agent file, updated principle, updated process.]
 
-*Rule that prevents recurrence.* [The generalizable lesson, written as a rule. Candidate for graduation to Section 3 if it applies beyond this project.]
+*Rule that prevents recurrence.* [The generalizable lesson, written as a rule.]
+
+*Pass/fail check and evidence.* [An observable condition to test before review, and link to the actual result.]
+
+*Inheritable?* [Project-specific decision vs reusable method. If reusable and authorized, update the single generic rule owner named in AGENTS.md; do not copy the project fixture or approval into another project.]
 
 ---
 

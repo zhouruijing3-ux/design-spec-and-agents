@@ -1,6 +1,6 @@
 # DSM — Digital Subscription Management
 
-**Version.** v0.8 (2026-12-29)
+**Version.** v0.9 (2026-12-29; evidence link and inheritance references only)
 **Status.** Active for bounded Coding slice — component pilot approved; targeted Figma cancellation regression passed; full Mid-fi acceptance and global visual tokens not yet approved.
 **Owner.** Bernie Zhou
 
@@ -183,7 +183,7 @@ The designer accepted Page 3 sections [11 · Home Batch component masters](https
 ### Current state and scope
 
 - Component planning and 32-case pilot regression: accepted by Bernie on 2026-12-28. The component gate is closed; no whole-inventory re-review.
-- Page 5 Mid-fi: 75 mapped frames, 963 interaction objects structurally checked; three built-in provider cancellation paths were subsequently exercised in Figma Present with state changes. See [runtime evidence](screen_assembly_agent.md#runtime-cancellation-regression--2026-12-28-v010). This is a focused pass, not approval of every screen or branch.
+- Page 5 Mid-fi: 75 mapped frames, 963 interaction objects structurally checked; three built-in provider cancellation paths were subsequently exercised in Figma Present with state changes. See [runtime evidence](component_traceability_audit.md#runtime-cancellation-regression--2026-12-28-v010). This is a focused pass, not approval of every screen or branch.
 - Bernie stated Mid-fi was nearly finished on 2026-12-28 and chose to proceed with Coding using the existing design, not generate a new product. The first Coding slice is **subscription list → detail → manage renewal → simulated provider handoff → return/confirm → Home/Library/history**. Implement existing intent, not a new PRD or a new Figma library. Use mocked data and a recognizably simulated provider page; no real payment, login, email access or provider cancellation.
 - Open visual decisions: global page-title/navigation weight, overflow policy at narrow widths/large accessibility text, final tokens, full Light/Dark, localization and real-device verification. Preserve visible approved reference roles without imposing draft tokens globally. Do not copy the Figma renderer workaround (two detached Home shells) into code; derive both Home and Library from shared state. The historical test fixture used ¥ values; the designer noted the English mockup currency symbol needs correction. Preserve numerical fixture values and label the currency consistently; do not assume a specific real currency or conversion rate without a decision.
 - Manual-add cancellation, negative/abort paths, all other user journeys, complete visual acceptance, and formal concept validation are outstanding. Negative/abort path of the first Coding slice is required for this slice; other branches do not block its implementation. This is not production readiness or evidence of a completed real user study.
@@ -215,7 +215,7 @@ Routine defects are repaired and re-tested within the authorised slice. Only a n
 | [component_audit_agent.md](component_audit_agent.md) | Reusable procedure only for new/changed components; accepted batch not reopened. |
 | [component_planning_revision.md](component_planning_revision.md) | Component inventory and approval, reference only. |
 | [component_traceability_audit.md](component_traceability_audit.md) | Historical traceability evidence; see latest runtime report for current stage. |
-| [screen_assembly_agent.md](screen_assembly_agent.md) | Figma screen mapping and runtime evidence. |
+| [screen_assembly_agent.md](screen_assembly_agent.md) | Reusable assembly and stateful verification method. |
 | [Component regression board](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=400-2576) | 32-case pilot result and designer batch approval recorded in planning/assembly artifacts. |
 | [Page 5 Mid-fi](https://www.figma.com/design/YcVzE9P7os6EhJSCguSnkG/?node-id=359-2240) / [Present from populated Home](https://www.figma.com/proto/YcVzE9P7os6EhJSCguSnkG/?node-id=359-2343&starting-point-node-id=359%3A2343) | Targeted mock provider regression passed; remaining branches and visual verification pending (see §7). |
 
@@ -229,7 +229,7 @@ Historical checkpoints below are evidence of the stage then, not current approva
 
 *What went wrong.* The design spec still blocked assembly after the designer approved the component regression. Separate files mixed draft tokens, old checkpoints and current rules. Structural interaction counts did not detect missing recognizable provider handoff or Home amounts that stayed unchanged after cancellation.
 
-*What was changed.* One project reading order and execution contract now live in [README](README.md#dsm-project--start-here-2026-12-29), the current approval and first Coding slice live in §7, and historical evidence remains in the existing artifacts. Draft global tokens are still draft. The Figma focused runtime pass is separately recorded; Coding tests are not yet run.
+*What was changed.* The project reading order lives in [README](README.md#dsm-project--start-here-2026-12-29) and the reusable execution contract in [AGENTS.md](AGENTS.md), the current approval and first Coding slice live in §7, and historical evidence remains in the existing artifacts. Draft global tokens are still draft. The Figma focused runtime pass is separately recorded; Coding tests are not yet run.
 
 *Rule and pass/fail criterion.* Read the current source-of-truth before acting; no repeated scope approval inside an authorized batch. Prove the scenario in the actual running entry point, including confirmation, abort, shared-state updates and historical spending. All C01–C05 must pass for the bounded Coding slice; untested is not passed. Update the single current source and link evidence instead of creating a duplicate rules file.
 

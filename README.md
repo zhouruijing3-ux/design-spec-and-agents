@@ -4,29 +4,36 @@ A starter kit for building agentic AI workflows in product design. Developed as 
 
 ---
 
+## Start a new project — reusable inheritance kit
+
+Copy **only these seven files** into the new project's repository. Keep `AGENTS.md` at its root. The three original research agents remain unchanged; the component and assembly agents now contain generic methods only.
+
+| Inherit | Role |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Shared reading order, scope, batching, evidence, acceptance, correction and coding-handoff rules. |
+| [Design Spec Template](design_spec_template.md) | Initialize the new product's own requirements, visual foundations, state and acceptance criteria. |
+| [Competitive Analysis Agent](competitive_analysis_agent.md) | Evidence-based competitor hypotheses. |
+| [User Modeling Agent](user_modeling_agent.md) | Hypothesized users and real research plan. |
+| [Concept Validation Agent](concept_validation_agent.md) | Concept risks and decisions before build. |
+| [Component Audit Agent](component_audit_agent.md) | Source-driven component planning, reuse, visual/structural audit and regression. |
+| [Screen Assembly Agent](screen_assembly_agent.md) | Source-to-target assembly, actual runtime verification and coding handoff. |
+
+New projects inherit the rules, not the old product's Figma IDs, product content, design values, decisions, evidence or approvals. Start by copying the spec template into a new project spec and filling Sections 1–4, current stage and artifact references. Run the agents appropriate to that stage. For tools without automatic AGENTS.md loading, use this instruction once: **Read AGENTS.md and the active project Design Spec. Execute only the authorized current stage using its acceptance criteria.**
+
 ## DSM project — start here (2026-12-29)
 
-This repository contains the original IxDF starter kit and the current Digital Subscription Management (DSM) project. For DSM, start with the project files below, not the generic starter workflow. No new agent or Markdown file is required for an ordinary iteration.
+DSM is a worked project kept separately from the reusable kit. Start with [DSM Design Spec §7](dsm_design_spec.md#7-pre-build-decision-queue-and-coding-handoff) for its bounded Coding slice. Do not copy these four project files into a new product.
 
-| Read in order | Role |
+| Project artifact | Role |
 |---|---|
-| [DSM Design Spec](dsm_design_spec.md) | Authoritative product scope, approved decisions, current stage, Coding slice, acceptance tests and Corrections Log. |
-| [Visual Foundations](dsm_visual_foundations.md) | Native-first design guidance; distinguish approved component-specific rules from draft global tokens. |
-| [Component Planning Revision](component_planning_revision.md) | Approved component inventory and source-to-component mappings; historical planning evidence. Read relevant rows, not a new planning assignment. |
-| [Screen Assembly Agent](screen_assembly_agent.md) | Page mapping, Figma runtime evidence and historical implementation exceptions. Read relevant flows. |
-| [Component Audit Agent](component_audit_agent.md) / [Traceability Audit](component_traceability_audit.md) | Reusable audit method / historical findings. Invoke only for a new or changed component, not the accepted batch. |
+| [DSM Design Spec](dsm_design_spec.md) | Product scope, decisions, current stage, Coding criteria and corrections. |
+| [Visual Foundations](dsm_visual_foundations.md) | DSM-specific approved values and draft candidates. |
+| [Component Planning Revision](component_planning_revision.md) | DSM inventory, role mapping, historical approval and pilot evidence. |
+| [Component Traceability Audit](component_traceability_audit.md) | DSM historical and runtime evidence, including [screen assembly regression](component_traceability_audit.md#runtime-cancellation-regression--2026-12-28-v010). |
 
 ### Agent execution contract (DSM)
 
-1. Read the Design Spec, then only the supporting sections relevant to the requested slice. Check the current commit and acceptance status. A dated historical checkpoint is not the current gate. Latest explicit designer decision wins; the Design Spec records the current decisions. Unresolved token proposals, sample values, measurements and audit findings are not new approved requirements.
-2. Identify scope, reference screens, expected outcome and affected components/states. Reuse accepted roles and assets. A component must answer a real source or product need; do not create unnecessary duplicates, variants, pages or functions. Preserve original Figma sources and accepted masters.
-3. Within an authorised batch, complete independent tasks, repair routine implementation defects and run regression without stopping for intermediate approval. Ask only for material design/scope decisions or actions outside the authorisation; isolate unclear branches and keep other in-scope work moving. Do not interpret this as permission to invent product behavior or overwrite unrelated work.
-4. Check real rendered UI, user actions and data/state outcomes, including negative paths and affected surfaces. A connected arrow, screenshot, populated property, or a count of interaction objects is not proof that a scenario works. Do not claim success without evidence; report passed, failed and untested separately.
-5. Deliver one consolidated acceptance report after independent fixes and re-tests. Record a reusable prevention rule with its pass/fail criterion in the existing Design Spec Corrections Log only when a new failure exposes a new rule. Keep evidence in its relevant artifact and link it instead of copying it into multiple files.
-
-**Current entry:** [Design Spec §7](dsm_design_spec.md#7-pre-build-decision-queue-and-coding-handoff) is the sole current-stage checkpoint and identifies the next bounded task. Do not repeat the entire earlier workflow.
-
-For a new product, the original starter kit below remains available. Its research agents are reusable on demand; they are not prerequisites to rerun for every DSM implementation change.
+The shared [AGENTS.md](AGENTS.md) governs execution; the DSM spec governs the project. Historical checks are not new prerequisites. The component pilot remains accepted, the focused Figma cancellation regression passed, and the Coding tests have not run. For new or changed components use the generic Component Audit Agent; for assembly and runtime checks use the generic Screen Assembly Agent.
 
 ---
 
@@ -36,18 +43,18 @@ Most designers use AI by prompting. This kit teaches you to design workflows.
 
 The difference: a workflow has memory. It has principles. It has a persistent document that every AI session and every agent reads before doing anything. The output compounds across sessions. The system gets smarter with every run.
 
-This kit gives you the foundation layer — the design spec template — and three starter agents that run on top of it.
+The original kit provides a design spec and three research agents. The extended kit adds a shared agent contract, component audit and screen assembly.
 
 ---
 
 ## What is in this repo
 
 ### `design_spec_template.md`
-The foundation. A tool-agnostic planning document written in plain language, structured for both human readability and AI context. Eight sections covering vision, audience, principles, scope, competitive landscape, open questions, artifacts and a corrections log.
+The foundation. A tool-agnostic planning document written in plain language, structured for both human readability and AI context. Nine sections covering vision, audience, principles, scope, competitive landscape, open questions, artifacts and a corrections log.
 
 Write Sections 1–4 first — vision, audience, principles, scope. These are the foundation and should exist before any agent runs. The remaining sections are populated by agents and updated continuously as the project moves.
 
-**The corrections log (Section 9) is the most important section.** It is the mechanism that makes the system improve over time. Every time an agent gets something wrong, you log the fix. Every future session reads that log and does not repeat the mistake.
+**The corrections log (Section 9) is the most important section.** It is the mechanism that makes the system improve over time. Every time an agent gets something wrong, you log the fix. Future sessions read that log and check the prevention criterion before acceptance.
 
 ### `competitive_analysis_agent.md`
 A first-pass competitive analysis agent. It reads your design spec, derives analysis dimensions from your design principles, proposes a competitive set for your approval, then produces hypotheses — not conclusions — grounded in what is observable.
@@ -71,21 +78,17 @@ It tells you what the workflow already supports, what is at risk and what only r
 Run this after both the competitive research and user modeling agents have run.
 
 ### `IxDF_Agentic_Workflows_Design_Spec_Agents.zip`
-A packaged download of all the above files. Use this if you want everything in one place.
+Original IxDF packaged download (historical starter; it does not contain the updated inheritance kit). Use the seven live Markdown files listed above for new projects.
 
 ---
 
 ## How to use this kit
 
-**1. Copy `design_spec_template.md` into your project.** Rename it to reflect your project. Start filling in Sections 1 through 4.
-
-**2. Copy whichever agent files apply.** Paste them into your AI tool of choice — Claude, ChatGPT, Gemini, Copilot, or any tool with a system prompt or agent file capability. The agents are tool-agnostic by design.
-
-**3. Run agents in sequence.** Competitive research first. User modeling second. Concept validation third. Each agent reads what the previous one produced. The outputs compound.
-
-**4. Update the spec after every run.** Sections 5, 6, 7, 8 and 9 evolve as agents produce outputs and you make decisions. The spec is not a one-time artifact — it is a living document.
-
-**5. Log corrections.** Every time an agent gets something wrong, add an entry to Section 9. Write what happened, what you changed and the rule that prevents it from happening again. This is how the system improves.
+1. Copy the seven inheritance files and initialize the active project spec. A project-specific spec and supporting artifacts are created as needed, not inherited from DSM.
+2. Run discovery agents if the current project needs discovery. Validate hypotheses with real users.
+3. From approved source designs, use the component agent for planning and verification, then assembly agent for mid-fi and actual user-flow checks.
+4. Code a bounded slice against the accepted design and spec's current acceptance criteria. Run tests and report observed outcomes.
+5. Update the project spec and the existing evidence. Generalize a correction into the relevant reusable rule only when it applies beyond this project.
 
 ---
 
@@ -110,7 +113,7 @@ These are not rules for using the kit. They are the principles baked into how th
 
 **Plan before you execute.** The first prompt should ask AI to help you plan the work, not do it. The plan reveals the bottlenecks. The bottlenecks tell you where human judgment is required.
 
-**Every output is a hypothesis.** No agent in this kit produces conclusions. Every output comes with a validation method. Confidence dressed as fact is a liability in design work.
+**Research outputs are hypotheses until validated.** Component and assembly agents distinguish measured or observed evidence from hypotheses, draft decisions and untested states. Confidence dressed as fact is a liability in design work.
 
 **Human judgment is the product.** AI handles the volume. You handle what it means. The workflow is only as good as the principles you put into the spec.
 

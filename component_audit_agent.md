@@ -1,9 +1,8 @@
-
 # Component Audit Agent
 
-**Version:** v0.8 (2026-12-29; current-use clarification)
+**Version:** v1.0 (2026-12-29; cross-project template)
 
-**Current use (2026-12-29):** reusable method for new or changed component scopes only. The DSM component pilot is approved and closed. Do not execute this historical batch again; follow [current stage](dsm_design_spec.md#7-pre-build-decision-queue-and-coding-handoff) and the [execution contract](README.md#agent-execution-contract-dsm).
+Follow the shared [AGENTS.md](AGENTS.md) execution and approval contract. This method applies to new or changed component scopes; it contains no prior project approval.
 
 Use this agent after the project design specification and visual
 foundations exist. Evaluate Figma components against approved rules
@@ -85,21 +84,14 @@ For an explicitly authorised component batch:
   IDs and locations, reused assets, regression evidence, unresolved
   decisions, and verification limits. Request final acceptance once.
 
-Historical DSM scope (designer authorised 2026-12-26; accepted 2026-12-28 and now closed): all remaining
-components in the Page 3 inventory and native asset mappings. Home
-components 11/12 (SectionHeader, TransactionRow, UpcomingCard,
-MetricCard) are accepted and must be reused, not rebuilt. Keep
-Page 2 and the original pilot untouched. Reuse the accepted iOS
-semantic color modes and applicable text/spacing tokens.
-
-Full-inventory execution policy (designer feedback):
-- One authorization covers the full defined inventory, not a three-item
-  batch. Internal dependency groups are execution details, not new
+Full-inventory execution policy:
+- One authorization covers the defined inventory, not an arbitrary
+  subset. Internal dependency groups are execution details, not new
   human approval gates. Deliver one consolidated review after all
   independent in-scope work is complete.
 - Classify each inventory item: existing reusable component, custom
   component, native asset, composition/pattern, or unresolved.
-  Prefer verified official iOS assets and existing components over
+  Prefer verified platform/official library assets and existing components over
   recreating native controls; verify actual variant/property fit.
 - Build custom components only when recurring structure or semantics
   warrant them. Use slots and nested instances for compositions.
@@ -108,16 +100,15 @@ Full-inventory execution policy (designer feedback):
   work. Never substitute a fake native control or claim a match without
   inspecting its asset. Do not introduce variants merely to fill a matrix.
 - Keep all previous acceptance decisions. Report pending name overflow,
-  full Dynamic Type, accessibility and real-device checks separately.
+  full platform text scaling, accessibility and real-device checks separately.
   Draft geometry remains a candidate until tested and accepted.
 
 ## Instructions
 
 **Step 1. Read both specifications.**
 
-Load the latest `dsm_design_spec.md` and `dsm_visual_foundations.md`
-from the project repository. Record both versions, approval statuses
-and source references. Review Design Spec Sections 3, 4, 6 and 9,
+Load the current project Design Spec and its Visual Foundations (embedded or linked). Record both versions, approval statuses
+and source references. Review the applicable design principles, scope, decisions and corrections,
 and the visual foundations' typography, semantic tokens, component
 dimensions, content overflow and accessibility rules.
 
@@ -136,6 +127,17 @@ actual inspected scope (including page and node IDs where available).
 If required data is unavailable, request it. Do not infer that an
 uninspected page, binding or interaction passed.
 
+**Step 2a. Derive the component plan from the source.**
+
+Before creating any master, inventory the actual approved source screens and user flows. Break each screen into functional regions, identify repeated structure and behavior, and group matching roles. A visual resemblance alone is not a reason to merge different semantics; a unique layout does not automatically require a reusable component. Prefer properties for local content/visibility, variants for meaningful state or layout changes, slots/nested instances for configurable composition, and token bindings for shared visual values. Choose the simplest structure consistent with the source and platform.
+
+Maintain this inventory in the existing project planning artifact (or Design Spec if small), not as a new generic component list:
+
+| Source screen/region + evidence | Semantic role and required states | Reuse/native/extend/create/local composition/gap | Master/variant + properties | Interaction and visual acceptance | Status |
+|---|---|---|---|---|---|
+
+Check coverage in both directions: every required source role is represented and every proposed component is justified by the source or an approved requirement. Inspect missing roles, unnecessary additions, duplicate masters, incorrect replacements and lost states. Show the designer only material architecture/behavior choices and a representative pilot; do not require the designer to perform the whole inventory. Do not treat a plan or sample as an implemented master.
+
 **Step 3. Conduct the audit.**
 
 Compare each component against approved rules.
@@ -152,14 +154,14 @@ status.
 
 **Step 3a. Perform layout stress testing.**
 
-Test long multilingual names, longer currency amounts, empty/single/
-multiple-item content, narrower widths, larger Dynamic Type settings,
+Test long multilingual labels, longer formatted values, empty/single/
+multiple-item content, narrower widths, larger platform text-size settings (e.g., Dynamic Type on iOS),
 spacing changes and Light/Dark modes where applicable. Check clipped or
 wrapped text, overlap, row-height consistency, Hug/Fill behaviour,
 readability, token bindings and affected instances.
 
 Use non-mutating inspection and calculations first. Any test requiring
-canvas edits or temporary test components requires explicit approval
+canvas edits or temporary test components must be covered by the authorized batch
 and must be isolated from production components. Report estimates and
 untested conditions separately from actual test results. Do not solve
 an overflow conflict by silently shrinking text or changing approved
@@ -176,10 +178,10 @@ padding/gap, clipping, wrapping, overlap, alignment and row height.
 Test narrower and wider widths as applicable; label exploratory widths
 separately from designer-approved target widths. Test long localized
 content, large amounts and text scaling as separate variables before
-combined stress cases. A title-only increase is not full Dynamic Type
+combined stress cases. A title-only increase is not full platform text-scale
 verification. Report component-level results separately from screen-level
 and real-device QA. Record baseline and changed widths, actual measured
-height, title line count, overflow/overlap, and evidence links. Never
+height, label line count, overflow/overlap, and evidence links. Never
 silently alter font size, spacing, content visibility, or overflow rules;
 route unresolved conflicts to the designer. Re-run width checks after
 an approved layout change.
@@ -193,7 +195,7 @@ Before presenting any component as ready for human review:
   padding, sibling overlap, background bounds and computed Hug/Fill/Fixed
   behavior after real content overrides. A successful import or property
   write is not a pass.
-- Check all visible text (including timestamp, secondary copy and amount),
+- Check all visible text (including secondary copy and formatted values),
   against the final rendered background in each intended appearance.
   Inspect rendered screenshots AND numerical layout. Check native library
   blend modes, semantic colors and clipping after overrides. Native assets
@@ -316,4 +318,4 @@ the approval status of unvalidated visual values.
 
 
 ## Mandatory source-to-master coverage gate (v0.7)
-Before creating or assembling screens, audit the entire approved source set against the actual Figma library, not just component names in planning. For every reusable role record source ID(s), actual master/variant ID, reusable property contract, exact content/layout semantics, state and interaction coverage, and disposition REUSE / EXTEND / CREATE / NATIVE FIT CHECK / DOCUMENTED EXCEPTION. A planning specimen is not a master. Reuse only when layout and semantic role match, including amount position, date visibility, source icons, action accessibility and separators. Never force an existing family onto a different structure. If an existing source role requires a different layout, add a member of the existing family and preserve prior masters. Check native asset property defaults for unwanted decorative accessories, labels, actions or mic; strip only unsupported source elements. Test source-reference state(s), narrow widths, long text, Light/Dark, empty-state and nested property overrides; do not equate component counts or geometry with visual acceptance. Record known gaps and test results explicitly. Agent owns the full audit and fixes; designer reviews consolidated visual result and genuine product decisions, not reusable-component discovery. No batch assembly before the documented pilot passes; preserve Figma Page 2 and source interaction mapping.
+Before creating or assembling screens, audit the entire approved source set against the actual Figma library, not just component names in planning. For every reusable role record source ID(s), actual master/variant ID, reusable property contract, exact content/layout semantics, state and interaction coverage, and disposition REUSE / EXTEND / CREATE / NATIVE FIT CHECK / DOCUMENTED EXCEPTION. A planning specimen is not a master. Reuse only when layout and semantic role match, including content placement, conditional visibility, semantic icons, action accessibility and separators. Never force an existing family onto a different structure. If an existing source role requires a different layout, add a member of the existing family and preserve prior masters. Check native asset property defaults for unwanted decorative accessories, labels, actions or accessory controls; strip only unsupported source elements. Test source-reference state(s), narrow widths, long text, Light/Dark, empty-state and nested property overrides; do not equate component counts or geometry with visual acceptance. Record known gaps and test results explicitly. Agent owns the full audit and fixes; designer reviews consolidated visual result and genuine product decisions, not reusable-component discovery. For a new component scope, do not assemble before the documented pilot passes; preserve the original source screens and interaction mapping. Accepted unaffected scopes do not need another pilot.
